@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaber Hayan Hussein | Jaber Digital</title>
+
+  <!-- Primary SEO Meta Tags -->
+  <meta name="description" content="Jaber Hayan Hussein (Jaber Digital) — Informatics Engineering Student & Developer building practical digital solutions through web development, AI automation, and software projects." />
+  <meta name="author" content="Jaber Hayan Hussein" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0d6efd" />
+
+  <!-- Open Graph / Social Sharing Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Jaber Digital" />
+  <meta property="og:title" content="Jaber Hayan Hussein | Jaber Digital" />
+  <meta property="og:description" content="Informatics Engineering Student & Developer building practical digital solutions through web development, AI automation, and software projects." />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jaber Hayan Hussein | Jaber Digital" />
+  <meta name="twitter:description" content="Informatics Engineering Student & Developer building practical digital solutions through web development, AI automation, and software projects." />
+
+  <!-- PNG Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Font Awesome 6 for social & brand icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            brand: {
+              blue: '#0d6efd',
+              blueDark: '#0a58ca',
+              green: '#00b86b',
+              greenLight: '#dff8ed',
+              navy: '#061838',
+              softBg: '#f4f8ff',
+              cardBg: '#eef4ff',
+            }
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(13, 110, 253, 0.06)',
+            card: '0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.02)',
+            glowBlue: '0 10px 28px rgba(13, 110, 253, 0.28)',
+            glowGreen: '0 10px 28px rgba(0, 184, 107, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Accessible keyboard focus indicator */
+    :focus-visible {
+      outline: 2.5px solid #0d6efd;
+      outline-offset: 2px;
+    }
+
+    /* Subtle hero background blobs */
+    .hero-bg {
+      background:
+        radial-gradient(circle at 82% 28%, rgba(13, 110, 253, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 65% 80%, rgba(0, 184, 107, 0.06) 0%, transparent 40%),
+        linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+    }
+
+    /* Dot grid decorative pattern */
+    .dot-grid {
+      background-image: radial-gradient(#93c5fd 2.2px, transparent 2.2px);
+      background-size: 16px 16px;
+    }
+
+    /* Curved capsule shapes behind portrait */
+    .capsule-blue {
+      background: linear-gradient(160deg, #4da3ff 0%, #0d6efd 100%);
+      transform: rotate(28deg);
+      border-radius: 999px;
+    }
+    .capsule-green {
+      background: linear-gradient(160deg, #34d399 0%, #00b86b 100%);
+      transform: rotate(28deg);
+      border-radius: 999px;
+    }
+
+    /* Active nav link underline */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link.active {
+      color: #0d6efd;
+      font-weight: 700;
+    }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 2.5px;
+      background-color: #0d6efd;
+      border-radius: 999px;
+    }
+
+    /* Smooth hover lift for cards */
+    .hover-lift {
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 35px -10px rgba(13, 110, 253, 0.14);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: scale(0.95) translateY(12px);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Toast notification */
+    #toast {
+      transform: translateY(140%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #toast.show {
+      transform: translateY(0);
+    }
+
+    /* Scroll reading progress bar */
+    #scrollProgress {
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* Subtle entrance animation controlled by IntersectionObserver */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-blue/15 selection:text-brand-blue">
+
+  <!-- ==================== 1. NAVBAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-slate-100 transition-shadow">
+    <!-- Reading / Scroll Progress Bar -->
+    <div id="scrollProgress" class="h-[3px] bg-gradient-to-r from-[#1D6BFF] via-cyan-400 to-[#16A34A]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Custom SVG JH Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+        <svg class="w-9 h-9 transition-transform group-hover:scale-105" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="jhLogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0d6efd" />
+              <stop offset="55%" stop-color="#1a73e8" />
+              <stop offset="100%" stop-color="#00b86b" />
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="10" fill="url(#jhLogoGrad)" />
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" letter-spacing="-0.5">JH</text>
+        </svg>
+        <span class="text-xl font-extrabold tracking-tight text-slate-900">
+          Jaber<span class="text-brand-green ml-1">Digital</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[15px] font-medium text-slate-600" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active hover:text-brand-blue">Home</a>
+        <a href="#about" class="nav-link hover:text-brand-blue">About</a>
+        <a href="#services" class="nav-link hover:text-brand-blue">Services</a>
+        <a href="#projects" class="nav-link hover:text-brand-blue">Projects</a>
+        <a href="#skills" class="nav-link hover:text-brand-blue">Skills</a>
+        <a href="#experience" class="nav-link hover:text-brand-blue">Experience</a>
+        <a href="#contact" class="nav-link hover:text-brand-blue">Contact</a>
+      </nav>
+
+      <!-- Right CTA & Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <button onclick="openContactModal()" class="hidden sm:inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-blueDark text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-glowBlue transition-all active:scale-95">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>Let's Talk</span>
+        </button>
+
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg">
+      <div class="px-4 py-4 flex flex-col gap-1 text-[15px] font-medium text-slate-700">
+        <a href="#home" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-brand-softBg hover:text-brand-blue">Home</a>
+        <a href="#about" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-brand-softBg hover:text-brand-blue">About</a>
+        <a href="#services" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-brand-softBg hover:text-brand-blue">Services</a>
+        <a href="#projects" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-brand-softBg hover:text-brand-blue">Projects</a>
+        <a href="#skills" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-brand-softBg hover:text-brand-blue">Skills</a>
+        <a href="#experience" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-brand-softBg hover:text-brand-blue">Experience</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-brand-softBg hover:text-brand-blue">Contact</a>
+        <button onclick="closeMobileMenu(); openContactModal();" class="mt-2 w-full inline-flex items-center justify-center gap-2 bg-brand-blue text-white font-semibold py-3 rounded-full shadow-glowBlue">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Let's Talk</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="home" class="hero-bg relative overflow-hidden pt-12 pb-16 lg:pt-16 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Column: Intro Text & Buttons -->
+        <div class="lg:col-span-6 text-center lg:text-left z-10">
+          <!-- Pill Badge -->
+          <div class="inline-flex items-center gap-2 bg-white border border-slate-200/80 shadow-sm px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold text-slate-700 mb-6">
+            <span class="w-2 h-2 rounded-full bg-brand-green"></span>
+            <span>Informatics Engineering Student • Developer</span>
+          </div>
+
+          <!-- Large Headline -->
+          <h1 class="text-5xl sm:text-6xl lg:text-[66px] font-extrabold tracking-tight leading-[1.04] text-slate-900 mb-4">
+            Jaber Hayan<br />
+            <span class="text-brand-blue">Hussein</span>
+          </h1>
+
+          <!-- Tagline -->
+          <p class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4">
+            Build. Automate. <span class="text-brand-green">Innovate.</span>
+          </p>
+
+          <!-- Short Bio -->
+          <p class="text-slate-600 text-base sm:text-[17px] leading-relaxed max-w-lg mx-auto lg:mx-0 mb-8">
+            I'm an Informatics Engineering student and developer interested in building practical digital solutions through web development, AI automation, and software projects.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 mb-8">
+            <a href="#projects" class="inline-flex items-center gap-2.5 bg-brand-blue hover:bg-brand-blueDark text-white font-semibold px-7 py-3.5 rounded-full shadow-glowBlue transition-all active:scale-95">
+              <span>View My Projects</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="Jaber_Hayan_Hussein_CV.pdf" download="Jaber_Hayan_Hussein_CV.pdf" class="inline-flex items-center gap-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold px-7 py-3.5 rounded-full shadow-sm transition-all active:scale-95">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download CV</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Portrait Card with Abstract Shapes & Handwritten Accent -->
+        <div class="lg:col-span-6 relative flex items-center justify-center pt-6 lg:pt-0">
+          <!-- Dot grid decoration -->
+          <div class="dot-grid w-28 h-28 absolute top-2 left-6 sm:left-16 lg:left-4 opacity-70 pointer-events-none"></div>
+
+          <!-- Curved Blue & Green Background Capsules -->
+          <div class="capsule-blue w-48 sm:w-60 h-[360px] sm:h-[420px] absolute -top-2 right-16 sm:right-28 lg:right-20 opacity-90 shadow-lg pointer-events-none"></div>
+          <div class="capsule-green w-24 sm:w-32 h-[220px] sm:h-[260px] absolute bottom-2 right-6 sm:right-14 lg:right-8 opacity-90 shadow-lg pointer-events-none"></div>
+
+          <!-- Handwritten Accent Text -->
+          <div class="hidden sm:block absolute -right-2 xl:-right-4 top-12 z-20 text-center transform -rotate-6 pointer-events-none">
+            <p class="font-hand text-2xl lg:text-[28px] font-bold text-slate-800 leading-tight drop-shadow-sm">
+              Turning Ideas<br />into Smart<br />Solutions
+            </p>
+            <svg class="w-28 h-4 mx-auto text-brand-green -mt-1" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 13C38 4 82 3 116 9" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- Portrait Image Container with Local Replace Hover Button -->
+          <div class="relative z-10 group w-[270px] sm:w-[320px] lg:w-[350px] aspect-[4/5] rounded-[2.2rem] overflow-hidden shadow-2xl border-4 border-white bg-slate-100">
+            <img
+              id="heroPortrait"
+              src="portrait.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/480x600/e2e8f0/061838?text=Jaber+Portrait';"
+              alt="Jaber Hayan Hussein"
+              class="w-full h-full object-cover object-top"
+            />
+            <!-- Subtle Hover Upload Button -->
+            <label for="portraitUpload" class="absolute inset-0 bg-slate-900/45 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2 cursor-pointer text-white text-sm font-semibold backdrop-blur-[2px]">
+              <span class="w-11 h-11 rounded-full bg-white/20 border border-white/40 flex items-center justify-center">
+                <i data-lucide="camera" class="w-5 h-5"></i>
+              </span>
+              <span>Replace Photo</span>
+            </label>
+            <input id="portraitUpload" type="file" accept="image/*" class="hidden" onchange="previewPortrait(event)" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ABOUT ME SECTION ==================== -->
+  <section id="about" class="py-16 sm:py-20 lg:py-24 bg-white border-t border-slate-100/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
+        
+        <!-- Left: Rounded Laptop/Coding Image Card with Play Button -->
+        <div class="lg:col-span-4">
+          <div
+            onclick="openVideoModal()"
+            class="group relative rounded-[2rem] overflow-hidden shadow-card hover:shadow-xl transition-all duration-300 cursor-pointer aspect-[16/11] lg:aspect-[4/3] bg-slate-900 border-4 border-white ring-1 ring-slate-200/80"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/600x400/061838/ffffff?text=Coding+Workspace';"
+              alt="Developer coding workspace"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-900/20 to-transparent"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+              <div class="w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 ring-4 ring-white/30">
+                <i data-lucide="play" class="w-7 h-7 text-brand-blue fill-brand-blue ml-0.5"></i>
+              </div>
+              <span class="mt-3.5 text-white text-xs font-semibold tracking-wide bg-slate-900/65 backdrop-blur-sm border border-white/15 px-4 py-1.5 rounded-full shadow-sm">
+                Watch Intro Video
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle: About Me Copy & Checklist -->
+        <div class="lg:col-span-5">
+          <div class="inline-flex items-center gap-2 text-brand-green font-bold text-sm tracking-wide mb-3">
+            <span>— About Me</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.15] text-slate-900 mb-4">
+            I'm a Developer who builds for a <span class="text-brand-green">better future.</span>
+          </h2>
+          <p class="text-slate-600 text-[15px] sm:text-base leading-relaxed max-w-xl mb-7">
+            I specialize in web development, AI automation, and digital products. I enjoy turning complex ideas into simple, effective solutions.
+          </p>
+
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3.5 text-[15px] font-semibold text-slate-800">
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-brand-green text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+              </span>
+              <span>Problem Solver</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-brand-green text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+              </span>
+              <span>Continuous Learner</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-brand-green text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+              </span>
+              <span>Team Player</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-brand-green text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+              </span>
+              <span>Open to New Opportunities</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: Light Blue-Tinted Info Card -->
+        <div class="lg:col-span-3">
+          <div class="bg-brand-cardBg/80 border border-blue-100 rounded-3xl p-5 sm:p-6 shadow-soft divide-y divide-blue-100/80">
+            
+            <div class="flex items-center gap-3.5 pb-4">
+              <div class="w-10 h-10 rounded-2xl bg-white border border-blue-100/60 text-brand-blue flex items-center justify-center shadow-sm shrink-0">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+              <p class="text-sm font-bold text-slate-900 leading-snug">Informatics Engineering Student</p>
+            </div>
+
+            <div class="flex items-center gap-3.5 py-4">
+              <div class="w-10 h-10 rounded-2xl bg-white border border-blue-100/60 text-brand-blue flex items-center justify-center shadow-sm shrink-0">
+                <i data-lucide="globe" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-slate-900 leading-snug">Syria</p>
+                <p class="text-xs text-slate-500 font-medium">(Currently Abroad)</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3.5 py-4">
+              <div class="w-10 h-10 rounded-2xl bg-white border border-blue-100/60 text-brand-blue flex items-center justify-center shadow-sm shrink-0">
+                <i data-lucide="languages" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-slate-900 leading-snug">B1 English</p>
+                <p class="text-xs text-slate-500 font-medium">(Goal: B2)</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3.5 pt-4">
+              <div class="w-10 h-10 rounded-2xl bg-white border border-blue-100/60 text-brand-blue flex items-center justify-center shadow-sm shrink-0">
+                <i data-lucide="trophy" class="w-5 h-5"></i>
+              </div>
+              <p class="text-sm font-bold text-slate-900 leading-snug">Passionate About Technology</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SERVICES SECTION ==================== -->
+  <section id="services" class="py-16 lg:py-20 bg-brand-softBg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header Row -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-brand-green font-bold text-sm mb-1.5">— Services</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">What I Offer</h2>
+        </div>
+
+        <a href="#contact" class="inline-flex items-center gap-3 text-sm font-semibold text-slate-700 hover:text-brand-blue transition group">
+          <span>Professional solutions for your ideas and needs.</span>
+          <span class="w-9 h-9 rounded-full bg-white border border-blue-200 text-brand-blue flex items-center justify-center shadow-sm group-hover:bg-brand-blue group-hover:text-white transition">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </span>
+        </a>
+      </div>
+
+      <!-- 3 Core Service Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <button type="button" onclick="openServiceModal('web')" class="reveal-item bg-white rounded-3xl p-6 text-center shadow-card border border-slate-100 hover:border-blue-300 hover-lift cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1D6BFF]/40">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-[#1D6BFF] flex items-center justify-center mb-4">
+            <i data-lucide="code-2" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-2">Web Development</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed">Modern, fast and scalable websites</p>
+        </button>
+
+        <button type="button" onclick="openServiceModal('automation')" class="reveal-item bg-white rounded-3xl p-6 text-center shadow-card border border-slate-100 hover:border-emerald-300 hover-lift cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#16A34A]/40">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-[#16A34A] flex items-center justify-center mb-4">
+            <i data-lucide="bot" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-2">AI Automation</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed">Smart workflows with n8n and AI agents</p>
+        </button>
+
+        <button type="button" onclick="openServiceModal('products')" class="reveal-item bg-white rounded-3xl p-6 text-center shadow-card border border-slate-100 hover:border-violet-300 hover-lift cursor-pointer focus:outline-none focus:ring-2 focus:ring-violet-400/40">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-4">
+            <i data-lucide="box" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-2">Digital Products</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed">Useful tools & templates for your needs</p>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. FEATURED WORK / PROJECTS SECTION ==================== -->
+  <section id="projects" class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header Row -->
+      <div class="mb-10">
+        <p class="text-brand-green font-bold text-sm mb-1.5">— My Projects</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Featured Work</h2>
+      </div>
+
+      <!-- 3-Column Project Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Project 1: Jaber Digital -->
+        <article
+          role="button"
+          tabindex="0"
+          onclick="openProjectModal('jaber-digital')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('jaber-digital');}"
+          aria-label="View details for Jaber Digital"
+          class="reveal-item bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-card hover-lift group flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-blue/40"
+        >
+          <div class="h-48 bg-gradient-to-br from-blue-600 via-blue-500 to-emerald-500 p-5 flex items-center justify-center relative overflow-hidden">
+            <!-- Subtle abstract shapes -->
+            <div class="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-white/15 blur-xl"></div>
+            <div class="absolute -bottom-8 -left-6 w-28 h-28 rounded-full bg-emerald-300/20 blur-xl"></div>
+
+            <!-- Stylized Studio / UI Wireframe Mockup -->
+            <div class="relative z-10 w-full max-w-[250px] bg-slate-900/90 backdrop-blur rounded-2xl border border-white/20 p-3.5 shadow-2xl transform -rotate-1 group-hover:rotate-0 transition-transform duration-300">
+              <div class="flex items-center gap-1.5 mb-3">
+                <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="ml-auto text-[10px] font-bold text-blue-200 tracking-tight">JH Studio</span>
+              </div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-blue to-brand-green flex items-center justify-center text-white font-extrabold text-xs shadow-md shrink-0">
+                  JH
+                </div>
+                <div class="space-y-1.5 flex-1">
+                  <div class="h-2 w-4/5 bg-white/80 rounded-full"></div>
+                  <div class="h-1.5 w-1/2 bg-emerald-400/70 rounded-full"></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="h-8 rounded-lg bg-white/10 border border-white/10"></div>
+                <div class="h-8 rounded-lg bg-white/10 border border-white/10"></div>
+                <div class="h-8 rounded-lg bg-white/10 border border-white/10"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold text-brand-blue uppercase tracking-wide">Personal Brand &amp; Digital Studio</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                In Development
+              </span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-lg mb-2">Jaber Digital</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              My personal digital studio and portfolio, bringing together web development, AI automation, and digital products in one professional platform.
+            </p>
+            <div class="mt-auto pt-4 flex items-center gap-1.5 text-xs font-bold text-brand-blue group-hover:translate-x-0.5 transition-transform">
+              <span>View details</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: JaberStore -->
+        <article
+          role="button"
+          tabindex="0"
+          onclick="openProjectModal('jaberstore')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('jaberstore');}"
+          aria-label="View details for JaberStore"
+          class="reveal-item bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-card hover-lift group flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-blue/40"
+        >
+          <div class="h-48 bg-gradient-to-br from-slate-900 via-[#0a2351] to-sky-900 p-5 flex items-center justify-center relative overflow-hidden">
+            <div class="absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-sky-400/20 blur-xl"></div>
+
+            <!-- Stylized Telegram Bot Chat Mockup -->
+            <div class="relative z-10 w-full max-w-[250px] bg-white rounded-2xl p-3.5 shadow-2xl transform group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="flex items-center gap-2.5 pb-2.5 mb-2.5 border-b border-slate-100">
+                <div class="w-8 h-8 rounded-full bg-sky-500 text-white flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-telegram text-base"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-extrabold text-slate-900 leading-tight truncate">JaberStore Bot</p>
+                  <p class="text-[10px] font-semibold text-emerald-600 leading-tight">bot</p>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="bg-slate-100 rounded-xl rounded-tl-sm px-2.5 py-1.5 w-4/5">
+                  <div class="h-1.5 w-3/4 bg-slate-400/60 rounded-full mb-1"></div>
+                  <div class="h-1.5 w-1/2 bg-slate-300/80 rounded-full"></div>
+                </div>
+                <div class="bg-sky-50 border border-sky-100 rounded-xl rounded-tr-sm px-2.5 py-1.5 w-3/5 ml-auto">
+                  <div class="h-1.5 w-full bg-sky-400/70 rounded-full"></div>
+                </div>
+                <div class="flex gap-1.5 pt-0.5">
+                  <span class="flex-1 h-5 rounded-md bg-brand-blue/10 border border-brand-blue/20"></span>
+                  <span class="flex-1 h-5 rounded-md bg-emerald-50 border border-emerald-200/70"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold text-brand-blue uppercase tracking-wide">Telegram Bot</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Live
+              </span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-lg mb-2">JaberStore</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              A Telegram bot project currently in operation, demonstrating practical bot development and digital service implementation.
+            </p>
+            <div class="mt-auto pt-4 flex items-center gap-1.5 text-xs font-bold text-brand-blue group-hover:translate-x-0.5 transition-transform">
+              <span>View details</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Real Estate Lead Intake & Follow-up -->
+        <article
+          role="button"
+          tabindex="0"
+          onclick="openProjectModal('real-estate')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('real-estate');}"
+          aria-label="View details for Real Estate Lead Intake and Follow-up"
+          class="reveal-item bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-card hover-lift group flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-blue/40"
+        >
+          <div class="h-48 bg-gradient-to-br from-[#061838] via-slate-800 to-indigo-950 p-5 flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#94a3b8 1px, transparent 1px); background-size: 16px 16px;"></div>
+
+            <!-- Stylized Workflow Nodes Visual -->
+            <div class="relative z-10 flex items-center justify-center gap-2 sm:gap-3 w-full max-w-[260px]">
+              <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur border border-white/20 text-blue-300 flex flex-col items-center justify-center shadow-lg group-hover:-translate-y-1 transition-transform duration-300">
+                <i data-lucide="home" class="w-6 h-6"></i>
+              </div>
+              <div class="flex-1 h-0.5 bg-gradient-to-r from-blue-400/70 to-emerald-400/70 relative">
+                <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white shadow"></span>
+              </div>
+              <div class="w-14 h-14 rounded-2xl bg-indigo-500/25 backdrop-blur border border-indigo-300/40 text-indigo-200 flex flex-col items-center justify-center shadow-lg group-hover:-translate-y-1 transition-transform duration-300 delay-75">
+                <i data-lucide="workflow" class="w-6 h-6"></i>
+              </div>
+              <div class="flex-1 h-0.5 bg-gradient-to-r from-indigo-400/70 to-emerald-400/70 relative">
+                <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white shadow"></span>
+              </div>
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 backdrop-blur border border-emerald-300/40 text-emerald-300 flex flex-col items-center justify-center shadow-lg group-hover:-translate-y-1 transition-transform duration-300 delay-150">
+                <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold text-brand-blue uppercase tracking-wide">Business Process Automation</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                Completed · Not Deployed
+              </span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-lg mb-2">Real Estate Lead Intake &amp; Follow-up</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              A software solution designed to streamline customer lead intake and follow-up processes for real estate offices. The project is fully developed but has not yet been deployed.
+            </p>
+            <div class="mt-auto pt-4 flex items-center gap-1.5 text-xs font-bold text-brand-blue group-hover:translate-x-0.5 transition-transform">
+              <span>View details</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SKILLS & EXPERIENCE SECTION ==================== -->
+  <section id="skills" class="py-16 lg:py-20 bg-brand-softBg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Left: Technical Skills -->
+        <div class="lg:col-span-5">
+          <p class="text-brand-green font-bold text-sm mb-1.5">— My Skills</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-2">Technical Skills</h2>
+          <p class="text-sm text-slate-600 mb-6">Technologies and tools I'm learning and working with.</p>
+
+          <!-- 2x2 Responsive Grid of 4 Skill Categories -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- 1. Programming Languages -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-5 shadow-card hover-lift">
+              <div class="flex items-center gap-2.5 mb-3.5">
+                <span class="w-8 h-8 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center shrink-0">
+                  <i data-lucide="code-2" class="w-4 h-4"></i>
+                </span>
+                <h3 class="font-bold text-slate-900 text-sm">Programming Languages</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-[9px] flex items-center justify-center font-extrabold">C+</span> C++
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-purple-600 text-white text-[9px] flex items-center justify-center font-extrabold">C#</span> C#
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-orange-50 text-orange-600 text-[11px] flex items-center justify-center"><i class="fa-brands fa-java"></i></span> Java
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-yellow-100 text-yellow-600 text-[11px] flex items-center justify-center"><i class="fa-brands fa-js"></i></span> JavaScript
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-[9px] flex items-center justify-center font-extrabold">TS</span> TypeScript
+                </span>
+              </div>
+            </div>
+
+            <!-- 2. Web Development -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-5 shadow-card hover-lift">
+              <div class="flex items-center gap-2.5 mb-3.5">
+                <span class="w-8 h-8 rounded-xl bg-emerald-50 text-brand-green flex items-center justify-center shrink-0">
+                  <i data-lucide="globe" class="w-4 h-4"></i>
+                </span>
+                <h3 class="font-bold text-slate-900 text-sm">Web Development</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-orange-50 text-orange-600 text-[11px] flex items-center justify-center"><i class="fa-brands fa-html5"></i></span> HTML5
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-blue-50 text-blue-600 text-[11px] flex items-center justify-center"><i class="fa-brands fa-css3-alt"></i></span> CSS3
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-yellow-100 text-yellow-600 text-[11px] flex items-center justify-center"><i class="fa-brands fa-js"></i></span> JavaScript
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-[9px] flex items-center justify-center font-extrabold">TS</span> TypeScript
+                </span>
+              </div>
+            </div>
+
+            <!-- 3. Automation & Tools -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-5 shadow-card hover-lift">
+              <div class="flex items-center gap-2.5 mb-3.5">
+                <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0">
+                  <i data-lucide="workflow" class="w-4 h-4"></i>
+                </span>
+                <h3 class="font-bold text-slate-900 text-sm">Automation & Tools</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center"><i data-lucide="workflow" class="w-3 h-3"></i></span> n8n
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-sky-50 text-sky-600 text-[11px] flex items-center justify-center"><i class="fa-brands fa-docker"></i></span> Docker
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center"><i data-lucide="sparkles" class="w-3 h-3"></i></span> AI Tools
+                </span>
+              </div>
+            </div>
+
+            <!-- 4. Technical Foundations -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-5 shadow-card hover-lift">
+              <div class="flex items-center gap-2.5 mb-3.5">
+                <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="layers" class="w-4 h-4"></i>
+                </span>
+                <h3 class="font-bold text-slate-900 text-sm">Technical Foundations</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-violet-50 text-violet-600 flex items-center justify-center"><i data-lucide="boxes" class="w-3 h-3"></i></span> Object-Oriented Programming (OOP)
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-800 text-[11px] flex items-center justify-center"><i class="fa-brands fa-linux"></i></span> Linux
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-cyan-50 text-cyan-600 flex items-center justify-center"><i data-lucide="network" class="w-3 h-3"></i></span> Networking
+                </span>
+                <span class="bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="shield-check" class="w-3 h-3"></i></span> Cybersecurity Fundamentals
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Middle: Experience Timeline -->
+        <div id="experience" class="lg:col-span-4 scroll-mt-24">
+          <p class="text-brand-green font-bold text-sm mb-1.5">— My Journey</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-2">Education &amp; Learning Journey</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">
+            Building my technical foundation through academic studies and continuous learning.
+          </p>
+
+          <div class="relative pl-6 space-y-5 before:content-[''] before:absolute before:left-[7px] before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-blue-300 before:to-emerald-300">
+            
+            <!-- 1. Academic Education -->
+            <div class="relative bg-white rounded-2xl p-4 sm:p-5 border border-blue-100 shadow-card hover-lift">
+              <span class="absolute -left-[25px] top-5 w-4 h-4 rounded-full bg-brand-blue border-4 border-brand-softBg shadow-sm"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-blue bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">
+                  <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                  Academic Education
+                </span>
+                <span class="text-[11px] font-extrabold text-brand-blue bg-blue-50/70 px-2.5 py-0.5 rounded-full">
+                  2023 – Present
+                </span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900 leading-snug mb-1.5">Informatics Engineering</h3>
+              <p class="text-[13px] text-slate-600 leading-relaxed">
+                Currently pursuing a degree in Informatics Engineering, developing a foundation in programming, software engineering, and computer science.
+              </p>
+            </div>
+
+            <!-- 2. Self-Directed Learning -->
+            <div class="relative bg-white rounded-2xl p-4 sm:p-5 border border-emerald-100 shadow-card hover-lift">
+              <span class="absolute -left-[25px] top-5 w-4 h-4 rounded-full bg-brand-green border-4 border-brand-softBg shadow-sm"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-green bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-full">
+                  <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                  Self-Directed Learning
+                </span>
+                <span class="text-[11px] font-extrabold text-brand-green bg-emerald-50/70 px-2.5 py-0.5 rounded-full">
+                  Ongoing
+                </span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900 leading-snug mb-1.5">Self-Taught Developer</h3>
+              <p class="text-[13px] text-slate-600 leading-relaxed">
+                Continuously expanding my technical knowledge through independent learning, practical experimentation, and personal software projects.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Soft Mint Motivational Card -->
+        <div class="lg:col-span-3">
+          <div class="bg-brand-greenLight rounded-3xl p-7 text-center shadow-soft border border-emerald-100 h-full flex flex-col items-center justify-center">
+            <div class="w-14 h-14 rounded-2xl bg-white/85 text-brand-green flex items-center justify-center mb-4 shadow-sm">
+              <i data-lucide="trending-up" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 leading-tight mb-2">
+              Always learning,<br />always improving.
+            </h3>
+            <svg class="w-36 h-4 text-brand-green mb-2" viewBox="0 0 160 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 12C50 4 110 2 156 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+            <p class="text-[13px] text-slate-700 leading-relaxed">
+              My goal is to strengthen my skills, build useful solutions, and grow as a developer through continuous learning and practical experience.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. CTA BANNER ==================== -->
+  <section id="contact" class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative rounded-[2rem] bg-brand-navy overflow-hidden px-6 py-10 sm:px-12 sm:py-12 shadow-2xl">
+        
+        <!-- Blue & Green Abstract Wave Graphics on Right -->
+        <svg class="hidden md:block absolute right-0 bottom-0 h-full w-2/5 pointer-events-none opacity-90" viewBox="0 0 400 260" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M120 260C180 180 260 100 400 60V260H120Z" fill="url(#waveBlue)" />
+          <path d="M210 260C260 200 320 140 400 120V260H210Z" fill="url(#waveGreen)" />
+          <defs>
+            <linearGradient id="waveBlue" x1="120" y1="60" x2="400" y2="260" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0d6efd" stop-opacity="0.78" />
+              <stop offset="1" stop-color="#062863" />
+            </linearGradient>
+            <linearGradient id="waveGreen" x1="210" y1="120" x2="400" y2="260" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#00b86b" stop-opacity="0.85" />
+              <stop offset="1" stop-color="#0d6efd" stop-opacity="0.4" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Left: Heading, Copy & CTA Button -->
+          <div class="lg:col-span-6 lg:pr-8">
+            <div class="flex flex-col sm:flex-row items-start gap-5">
+              <div class="w-12 h-12 rounded-2xl bg-brand-blue/20 text-brand-blue flex items-center justify-center shrink-0">
+                <i data-lucide="send" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-emerald-400 font-bold text-sm mb-1">— Get In Touch</p>
+                <h2 class="text-2xl sm:text-[26px] font-extrabold text-white tracking-tight mb-1.5">
+                  Let's Build Something Great Together
+                </h2>
+                <p class="text-slate-300 text-sm mb-5">
+                  Have a project in mind or want to collaborate? I'd love to hear from you.
+                </p>
+                <button type="button" onclick="openContactModal()" class="inline-flex items-center gap-2.5 bg-brand-green hover:bg-emerald-500 text-white font-semibold px-6 py-2.5 rounded-full shadow-glowGreen transition-all active:scale-95 cursor-pointer">
+                  <span>Contact Me</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Contact Info & Social Icons -->
+          <div class="lg:col-span-6 lg:border-l lg:border-white/15 lg:pl-10 space-y-4 pt-6 lg:pt-0 border-t lg:border-t-0 border-white/15">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <a href="mailto:jaberhayanhussein@gmail.com" class="flex items-center gap-3.5 text-white hover:text-emerald-300 transition text-sm sm:text-[15px] font-medium">
+                <span class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </span>
+                <span>jaberhayanhussein@gmail.com</span>
+              </a>
+              <button type="button" onclick="copyEmail('jaberhayanhussein@gmail.com')" class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-full transition cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3.5 text-white text-sm sm:text-[15px] font-medium">
+              <span class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </span>
+              <span>Syria / Available for Remote Collaboration</span>
+            </div>
+
+            <div class="flex items-center gap-3 pt-1">
+              <a href="https://github.com/jaberhayanhussein" target="_blank" rel="noopener" aria-label="GitHub" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white text-white hover:text-slate-900 flex items-center justify-center transition">
+                <i class="fa-brands fa-github text-base"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/jaber-hussein-639432357/" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#0a66c2] text-white flex items-center justify-center transition">
+                <i class="fa-brands fa-linkedin-in text-sm"></i>
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#ff0000] text-white flex items-center justify-center transition">
+                <i class="fa-brands fa-youtube text-sm"></i>
+              </a>
+              <a href="https://x.com" target="_blank" rel="noopener" aria-label="X" class="w-9 h-9 rounded-full bg-white/10 hover:bg-black text-white flex items-center justify-center transition">
+                <i class="fa-brands fa-x-twitter text-sm"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-100 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center gap-5 md:flex-row md:justify-between md:text-left text-sm text-slate-600">
+      <p class="font-medium">&copy; 2025 <strong class="text-slate-900">Jaber Hayan Hussein</strong>. All rights reserved.</p>
+
+      <a href="#home" class="flex items-center gap-2 shrink-0">
+        <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="url(#jhLogoGrad)" />
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" letter-spacing="-0.5">JH</text>
+        </svg>
+        <span class="text-lg font-extrabold text-slate-900">Jaber<span class="text-brand-green ml-0.5">Digital</span></span>
+      </a>
+
+      <div class="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center md:justify-end gap-2 sm:gap-3 font-medium">
+        <a href="mailto:jaberhayanhussein@gmail.com" class="hover:text-brand-blue transition break-all sm:break-normal">jaberhayanhussein@gmail.com</a>
+        <span class="hidden sm:inline text-slate-300">|</span>
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hover:text-brand-blue transition whitespace-nowrap">Privacy Policy</a>
+          <span class="text-slate-300">|</span>
+          <a href="#contact" class="hover:text-brand-blue transition whitespace-nowrap">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CONTACT MODAL ==================== -->
+  <div id="contactModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeContactModal()">
+    <div class="modal-panel bg-white border border-slate-100 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeContactModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" aria-label="Close">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-2 text-brand-green font-bold text-xs uppercase tracking-wider mb-1">
+        <i data-lucide="send" class="w-3.5 h-3.5"></i> Get In Touch
+      </div>
+      <h3 class="text-2xl font-extrabold text-slate-900 mb-1">Send a Message</h3>
+      <p class="text-sm text-slate-500 mb-4">Have a project in mind? I'd love to hear from you.</p>
+
+      <!-- Status Banners -->
+      <div id="contactSuccessBanner" class="hidden mb-4 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-start gap-2.5" role="status" aria-live="polite">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+        <span>Message sent successfully! I'll get back to you soon.</span>
+      </div>
+      <div id="contactErrorBanner" class="hidden mb-4 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-start gap-2.5" role="alert">
+        <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+        <span>Something went wrong while sending your message. Please try again or email me directly at <a href="mailto:jaberhayanhussein@gmail.com" class="underline font-bold">jaberhayanhussein@gmail.com</a>.</span>
+      </div>
+
+      <form
+        id="contactForm"
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        onsubmit="submitContactForm(event)"
+        class="space-y-3.5"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden" aria-hidden="true">
+          <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </p>
+        <div>
+          <label for="contactNameInput" class="block text-xs font-bold text-slate-700 mb-1.5">Your Name</label>
+          <input id="contactNameInput" name="name" type="text" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 focus:border-[#1D6BFF] focus:ring-2 focus:ring-[#1D6BFF]/20 outline-none text-sm transition" />
+        </div>
+        <div>
+          <label for="contactEmailInput" class="block text-xs font-bold text-slate-700 mb-1.5">Email Address</label>
+          <input id="contactEmailInput" name="email" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 focus:border-[#1D6BFF] focus:ring-2 focus:ring-[#1D6BFF]/20 outline-none text-sm transition" />
+        </div>
+        <div>
+          <label for="contactMessageInput" class="block text-xs font-bold text-slate-700 mb-1.5">Message</label>
+          <textarea id="contactMessageInput" name="message" required rows="3" placeholder="Tell me about your project..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 focus:border-[#1D6BFF] focus:ring-2 focus:ring-[#1D6BFF]/20 outline-none text-sm transition resize-none"></textarea>
+        </div>
+        <button id="contactSubmitBtn" type="submit" class="w-full bg-[#1D6BFF] hover:bg-brand-blueDark disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-full shadow-glowBlue transition flex items-center justify-center gap-2 cursor-pointer">
+          <span id="contactSubmitLabel">Send Message</span>
+          <i id="contactSubmitIcon" data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+      <!-- Local Message Log -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Saved Messages Log (<span id="messageCount">0</span>)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="copyMessagesLog()" class="text-[11px] font-bold text-[#1D6BFF] hover:underline cursor-pointer">Copy</button>
+            <button type="button" onclick="exportMessagesLog()" class="text-[11px] font-bold text-[#16A34A] hover:underline cursor-pointer">Export JSON</button>
+          </div>
+        </div>
+        <div id="messagesLogList" class="max-h-36 overflow-y-auto space-y-2 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div id="projectModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeProjectModal()">
+    <div class="modal-panel bg-white border border-slate-100 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer" aria-label="Close">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="flex flex-wrap items-center gap-2 mb-3 pr-10">
+        <span id="projectBadge" class="inline-block text-xs font-bold text-brand-blue bg-blue-50 px-3 py-1 rounded-full uppercase tracking-wide">Category</span>
+        <span id="projectStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+          <span id="projectStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+          <span id="projectStatusText">Status</span>
+        </span>
+      </div>
+      <h3 id="projectTitle" class="text-2xl font-extrabold text-slate-900 mb-3">Project Title</h3>
+      <p id="projectDesc" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+
+      <div class="mb-5">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Key Highlights</h4>
+        <ul id="projectFeatures" class="space-y-1.5 text-sm text-slate-700"></ul>
+      </div>
+
+      <div class="mb-6">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Focus &amp; Capabilities</h4>
+        <div id="projectTools" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100">
+        <button id="projectPreviewBtn" type="button" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition cursor-pointer">
+          <span>Preview Section</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </button>
+        <button id="projectInquiryBtn" type="button" class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-blueDark text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-glowBlue transition cursor-pointer">
+          <span>Discuss a Similar Project</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+        <button type="button" onclick="closeProjectModal()" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-5 py-2.5 rounded-full transition cursor-pointer">
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ALL PROJECTS MODAL ==================== -->
+  <div id="allProjectsModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeAllProjectsModal()">
+    <div class="modal-panel bg-white border border-slate-100 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[88vh] overflow-y-auto">
+      <button onclick="closeAllProjectsModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer" aria-label="Close">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <p class="text-xs font-bold text-[#16A34A] uppercase tracking-wider mb-1">Portfolio Archive</p>
+      <h3 class="text-2xl font-extrabold text-slate-900 mb-5">All Projects</h3>
+      <div id="allProjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SKILLS DRAWER / MODAL ==================== -->
+  <div id="skillsModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-end" onclick="if(event.target === this) closeSkillsModal()">
+    <div class="modal-panel bg-white h-full w-full max-w-md p-6 sm:p-8 shadow-2xl relative overflow-y-auto border-l border-slate-100">
+      <button onclick="closeSkillsModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer" aria-label="Close">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <p class="text-xs font-bold text-[#16A34A] uppercase tracking-wider mb-1">Extended Stack</p>
+      <h3 class="text-2xl font-extrabold text-slate-900 mb-4">More Technical Skills</h3>
+
+      <!-- Filter Pills -->
+      <div id="skillFilters" class="flex flex-wrap gap-2 mb-5">
+        <button type="button" data-filter="All" onclick="renderExtraSkills('All')" class="skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1D6BFF] text-white cursor-pointer">All</button>
+        <button type="button" data-filter="Systems" onclick="renderExtraSkills('Systems')" class="skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Systems</button>
+        <button type="button" data-filter="DevOps" onclick="renderExtraSkills('DevOps')" class="skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">DevOps</button>
+        <button type="button" data-filter="Web & APIs" onclick="renderExtraSkills('Web & APIs')" class="skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Web & APIs</button>
+      </div>
+
+      <div id="extraSkillsGrid" class="grid grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SERVICE DETAILS MODAL ==================== -->
+  <div id="serviceModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeServiceModal()">
+    <div class="modal-panel bg-white border border-slate-100 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeServiceModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer" aria-label="Close">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <span class="inline-block text-xs font-bold text-[#1D6BFF] bg-blue-50 px-3 py-1 rounded-full mb-3">Service Summary</span>
+      <h3 id="serviceModalTitle" class="text-2xl font-extrabold text-slate-900 mb-2">Service</h3>
+      <p id="serviceModalDesc" class="text-sm text-slate-600 leading-relaxed mb-4"></p>
+      <ul id="serviceModalPoints" class="space-y-2 text-sm text-slate-800 mb-6"></ul>
+      <button id="servicePrefillBtn" type="button" class="w-full bg-[#16A34A] hover:bg-emerald-600 text-white font-semibold py-3 rounded-full shadow-glowGreen transition flex items-center justify-center gap-2 cursor-pointer">
+        <span>Prefill Contact Form</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== INTRO VIDEO MODAL ==================== -->
+  <div id="videoModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeVideoModal()">
+    <div class="modal-panel bg-slate-900 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative border border-white/10">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <span class="text-white font-bold text-sm">Intro Video — Jaber Hayan Hussein</span>
+        <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="aspect-video flex flex-col items-center justify-center text-center p-8 bg-gradient-to-br from-slate-900 to-[#081d45]">
+        <div class="w-20 h-20 rounded-full bg-brand-blue/20 text-brand-blue flex items-center justify-center mb-4">
+          <i data-lucide="video" class="w-9 h-9"></i>
+        </div>
+        <h4 class="text-white font-bold text-lg mb-2">Welcome to Jaber Digital!</h4>
+        <p class="text-slate-300 text-sm max-w-md">
+          Embed your YouTube or MP4 introduction video right here inside <code class="text-emerald-300">#videoModal</code>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold border border-white/10">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-green shrink-0"></i>
+    <span id="toastText">Notification</span>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a
+    href="https://wa.me/963985202366"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contact me on WhatsApp"
+    title="Contact me on WhatsApp"
+    class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-[0_8px_24px_rgba(37,211,102,0.42)] hover:shadow-[0_12px_28px_rgba(37,211,102,0.55)] hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-[#25D366]/35"
+  >
+    <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42Zm-8.45 18.33h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+    </svg>
+  </a>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const isHidden = menu.classList.toggle('hidden');
+      const btn = document.getElementById('mobileMenuBtn');
+      btn.innerHTML = isHidden
+        ? '<i data-lucide="menu" class="w-5 h-5"></i>'
+        : '<i data-lucide="x" class="w-5 h-5"></i>';
+      lucide.createIcons();
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('mobileMenuBtn').innerHTML = '<i data-lucide="menu" class="w-5 h-5"></i>';
+      lucide.createIcons();
+    }
+
+    // Contact Modal
+    let isSubmittingContact = false;
+
+    function resetContactStatus() {
+      const successBanner = document.getElementById('contactSuccessBanner');
+      const errorBanner = document.getElementById('contactErrorBanner');
+      if (successBanner) successBanner.classList.add('hidden');
+      if (errorBanner) errorBanner.classList.add('hidden');
+    }
+
+    function openContactModal(subject = '') {
+      const modal = document.getElementById('contactModal');
+      const input = document.getElementById('contactMessageInput');
+      resetContactStatus();
+      if (subject) {
+        input.value = subject + ' — ';
+      }
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    async function submitContactForm(e) {
+      e.preventDefault();
+      if (isSubmittingContact) return;
+
+      const form = e.target;
+      const submitBtn = document.getElementById('contactSubmitBtn');
+      const submitLabel = document.getElementById('contactSubmitLabel');
+      const successBanner = document.getElementById('contactSuccessBanner');
+      const errorBanner = document.getElementById('contactErrorBanner');
+
+      resetContactStatus();
+      isSubmittingContact = true;
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Sending...';
+
+      const formData = new FormData(form);
+      const nameVal = (formData.get('name') || '').toString().trim();
+      const messageVal = (formData.get('message') || '').toString().trim();
+
+      try {
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData).toString(),
+        });
+
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+
+        // Save to local log for convenience
+        try {
+          const existing = getMessagesLog();
+          existing.unshift({
+            name: nameVal || 'Visitor',
+            message: messageVal,
+            date: new Date().toLocaleDateString(),
+          });
+          localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(existing.slice(0, 20)));
+          renderMessagesLog();
+        } catch (_) {}
+
+        form.reset();
+        successBanner.classList.remove('hidden');
+        showToast("Message sent successfully! I'll get back to you soon.");
+      } catch (_) {
+        errorBanner.classList.remove('hidden');
+      } finally {
+        isSubmittingContact = false;
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'Send Message';
+        lucide.createIcons();
+      }
+    }
+    // Projects Data & Modals (Strictly factual, no fabricated metrics or URLs)
+    const PROJECTS_DATA = {
+      'jaber-digital': {
+        badge: 'Personal Brand & Digital Studio',
+        status: 'In Development',
+        statusClass: 'bg-amber-50 text-amber-700 border-amber-200/70',
+        dotClass: 'bg-amber-500',
+        title: 'Jaber Digital',
+        desc: 'My personal digital studio and portfolio, bringing together web development, AI automation, and digital products in one professional platform.',
+        features: ['Unified showcase for web, AI automation, and digital products', 'Responsive layout with interactive project & contact modals'],
+        tags: ['Web Development', 'AI Automation', 'Digital Products', 'Responsive UI']
+      },
+      'jaberstore': {
+        badge: 'Telegram Bot',
+        status: 'Live',
+        statusClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/70',
+        dotClass: 'bg-emerald-500',
+        title: 'JaberStore',
+        desc: 'A Telegram bot project currently in operation, demonstrating practical bot development and digital service implementation.',
+        features: ['Active Telegram bot workflows', 'Structured digital service delivery'],
+        tags: ['Telegram Bot', 'Digital Services', 'Workflow Automation', 'In Operation']
+      },
+      'real-estate': {
+        badge: 'Business Process Automation',
+        status: 'Completed · Not Deployed',
+        statusClass: 'bg-slate-100 text-slate-700 border-slate-200',
+        dotClass: 'bg-indigo-500',
+        title: 'Real Estate Lead Intake & Follow-up',
+        desc: 'A software solution designed to streamline customer lead intake and follow-up processes for real estate offices. The project is fully developed but has not yet been deployed.',
+        features: ['Automated lead capture & follow-up logic', 'Developed and ready pending production deployment'],
+        tags: ['Lead Intake', 'Follow-up Automation', 'Business Process', 'Software Solution']
+      }
+    };
+
+    function openProjectModal(key) {
+      const p = PROJECTS_DATA[key];
+      if (!p) return;
+      document.getElementById('projectBadge').textContent = p.badge;
+      document.getElementById('projectTitle').textContent = p.title;
+      document.getElementById('projectDesc').textContent = p.desc;
+      document.getElementById('projectFeatures').innerHTML = (p.features || []).map(f => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#16A34A]"></span>${escapeHtml(f)}</li>`).join('');
+
+      const statusPill = document.getElementById('projectStatusPill');
+      const statusDot = document.getElementById('projectStatusDot');
+      const statusText = document.getElementById('projectStatusText');
+      statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ' + p.statusClass;
+      statusDot.className = 'w-1.5 h-1.5 rounded-full ' + p.dotClass;
+      statusText.textContent = p.status;
+
+      document.getElementById('projectTools').innerHTML = p.tags.map(t => `<span class="px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-semibold">${escapeHtml(t)}</span>`).join('');
+      document.getElementById('projectPreviewBtn').onclick = () => {
+        closeProjectModal();
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+        showToast('Viewing ' + p.title);
+      };
+      document.getElementById('projectInquiryBtn').onclick = () => {
+        closeProjectModal();
+        openContactModal('Inquiry about ' + p.title);
+      };
+      document.getElementById('projectModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function openAllProjectsModal() {
+      const grid = document.getElementById('allProjectsGrid');
+      grid.innerHTML = Object.entries(PROJECTS_DATA).map(([key, p]) => `
+        <div class="p-5 rounded-2xl border border-slate-100 bg-slate-50/70 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold text-[#16A34A]">${escapeHtml(p.badge)}</span>
+            <h4 class="text-lg font-extrabold text-slate-900 mt-0.5">${escapeHtml(p.title)}</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(p.desc)}</p>
+          </div>
+          <button type="button" onclick="closeAllProjectsModal(); openProjectModal('${key}');" class="self-start text-xs font-bold text-[#1D6BFF] hover:underline cursor-pointer">Open Case Study →</button>
+        </div>
+      `).join('');
+      document.getElementById('allProjectsModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAllProjectsModal() {
+      document.getElementById('allProjectsModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function openVideoModal() {
+      document.getElementById('videoModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoModal() {
+      document.getElementById('videoModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (_) {}
+      document.body.removeChild(textarea);
+    }
+
+    function copyEmail(email) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(
+          () => showToast('Email copied: ' + email),
+          () => {
+            fallbackCopy(email);
+            showToast('Email copied: ' + email);
+          }
+        );
+      } else {
+        fallbackCopy(email);
+        showToast('Email copied: ' + email);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Portrait Upload & Local Persistence
+    const PORTRAIT_STORAGE_KEY = 'jaber_digital_portrait_v1';
+    (function restorePortrait() {
+      try {
+        const saved = localStorage.getItem(PORTRAIT_STORAGE_KEY);
+        if (saved) {
+          document.getElementById('heroPortrait').src = saved;
+        }
+      } catch (_) {}
+    })();
+
+    function previewPortrait(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        document.getElementById('heroPortrait').src = dataUrl;
+        try {
+          localStorage.setItem(PORTRAIT_STORAGE_KEY, dataUrl);
+        } catch (_) {}
+        showToast('Portrait updated & saved locally!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Messages Local Log
+    const MESSAGES_STORAGE_KEY = 'jaber_digital_messages_v1';
+    function getMessagesLog() {
+      try {
+        return JSON.parse(localStorage.getItem(MESSAGES_STORAGE_KEY) || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function renderMessagesLog() {
+      const items = getMessagesLog();
+      document.getElementById('messageCount').textContent = items.length;
+      const list = document.getElementById('messagesLogList');
+      if (!items.length) {
+        list.innerHTML = '<p class="text-slate-400 italic">No saved messages yet.</p>';
+        return;
+      }
+      list.innerHTML = items.map(m => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center justify-between font-bold text-slate-800">
+            <span>${escapeHtml(m.name)}</span>
+            <span class="text-[10px] text-slate-400">${escapeHtml(m.date)}</span>
+          </div>
+          <p class="text-slate-600 mt-0.5 break-words">${escapeHtml(m.message)}</p>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function copyMessagesLog() {
+      const items = getMessagesLog();
+      if (!items.length) return showToast('No messages to copy.');
+      fallbackCopy(JSON.stringify(items, null, 2));
+      showToast('Messages log copied to clipboard.');
+    }
+
+    function exportMessagesLog() {
+      const items = getMessagesLog();
+      if (!items.length) return showToast('No messages to export.');
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'jaber-digital-messages.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Messages exported as JSON.');
+    }
+
+    renderMessagesLog();
+
+    // Extra Skills Modal & Filtering
+    const EXTRA_SKILLS = [
+      { name: 'Python', category: 'Web & APIs' },
+      { name: 'APIs', category: 'Web & APIs' },
+      { name: 'Git', category: 'DevOps' },
+      { name: 'Docker Compose', category: 'DevOps' },
+      { name: 'C', category: 'Systems' },
+      { name: 'Arduino', category: 'Systems' }
+    ];
+
+    function openSkillsModal() {
+      renderExtraSkills('All');
+      document.getElementById('skillsModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSkillsModal() {
+      document.getElementById('skillsModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function renderExtraSkills(category) {
+      document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === category;
+        btn.className = active
+          ? 'skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1D6BFF] text-white cursor-pointer'
+          : 'skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      });
+      const filtered = category === 'All' ? EXTRA_SKILLS : EXTRA_SKILLS.filter(s => s.category === category);
+      document.getElementById('extraSkillsGrid').innerHTML = filtered.map(s => `
+        <div class="p-3.5 rounded-2xl border border-slate-100 bg-brand-softBg">
+          <p class="font-bold text-sm text-slate-900">${escapeHtml(s.name)}</p>
+          <p class="text-[11px] font-semibold text-[#16A34A] mt-0.5">${escapeHtml(s.category)}</p>
+        </div>
+      `).join('');
+    }
+
+    // Services Interactive Modal
+    const SERVICES_DATA = {
+      web: {
+        title: 'Web Development',
+        desc: 'Responsive, high-performance websites and landing pages engineered for clarity, speed, and conversion.',
+        points: ['Clean semantic HTML/CSS/JS & TypeScript', 'Mobile-first responsive architecture', 'SEO & performance optimization']
+      },
+      automation: {
+        title: 'AI Automation',
+        desc: 'End-to-end automation pipelines connecting LLMs, APIs, webhooks, and CRMs using n8n.',
+        points: ['Automated support & lead workflows', 'Scheduled reporting & data sync', 'Self-hosted Docker deployments']
+      },
+      products: {
+        title: 'Digital Products',
+        desc: 'Reusable templates, starter kits, and developer utilities built to save hours of setup.',
+        points: ['Documented workflow blueprints', 'Customizable UI components', 'Ready-to-ship configurations']
+      },
+      consulting: {
+        title: 'Tech Consulting',
+        desc: 'Practical architecture reviews, stack selection, and troubleshooting for students and teams.',
+        points: ['Code & workflow audits', 'Roadmap & MVP scoping', 'Security & deployment guidance']
+      },
+      custom: {
+        title: 'Custom Solutions',
+        desc: 'Tailored software and hybrid automation systems crafted around your exact operational goals.',
+        points: ['Custom integrations & scripts', 'Iterative prototyping', 'Long-term maintainability']
+      }
+    };
+
+    function openServiceModal(key) {
+      const s = SERVICES_DATA[key];
+      if (!s) return;
+      document.getElementById('serviceModalTitle').textContent = s.title;
+      document.getElementById('serviceModalDesc').textContent = s.desc;
+      document.getElementById('serviceModalPoints').innerHTML = s.points.map(pt => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#1D6BFF]"></span>${escapeHtml(pt)}</li>`).join('');
+      document.getElementById('servicePrefillBtn').onclick = () => {
+        closeServiceModal();
+        openContactModal('Service Request: ' + s.title);
+      };
+      document.getElementById('serviceModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeServiceModal() {
+      document.getElementById('serviceModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Active Nav Link Tracking + Scroll Progress Bar
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      document.getElementById('scrollProgress').style.width = progress + '%';
+
+      const scrollY = window.scrollY + 120;
+      const navbar = document.getElementById('navbar');
+      navbar.classList.toggle('shadow-md', window.scrollY > 20);
+
+      sections.forEach(sec => {
+        const top = sec.offsetTop;
+        const height = sec.offsetHeight;
+        const id = sec.getAttribute('id');
+        if (scrollY >= top && scrollY < top + height) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    });
+
+    // IntersectionObserver for smooth entrance animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeContactModal();
+        closeVideoModal();
+        closeProjectModal();
+        closeAllProjectsModal();
+        closeSkillsModal();
+        closeServiceModal();
+      }
+    });
+  </script>
+</body>
+</html>
