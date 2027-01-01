@@ -2515,6 +2515,2020 @@
     }
 
 
+
+
+    /* ==================================================
+       JABER DIGITAL V1.4
+       PROJECTS & CASE STUDIES
+       ================================================== */
+
+    #projects.jd14,
+    #projectModal {
+
+      --jd14-heading: #0f172a;
+      --jd14-body: #475569;
+      --jd14-muted: #64748b;
+
+      --jd14-surface: #ffffff;
+      --jd14-soft: #f5f8fc;
+      --jd14-border: #e2e8f0;
+
+      --jd14-blue: #0d6efd;
+      --jd14-green: #008853;
+
+      --jd14-shadow:
+        0 10px 30px rgba(15,23,42,0.06);
+    }
+
+    html.dark #projects.jd14,
+    html.dark #projectModal {
+
+      --jd14-heading: #f8fafc;
+      --jd14-body: #cbd5e1;
+      --jd14-muted: #94a3b8;
+
+      --jd14-surface: #111c30;
+      --jd14-soft: #0d1628;
+      --jd14-border: #253552;
+
+      --jd14-blue: #60a5fa;
+      --jd14-green: #34d399;
+
+      --jd14-shadow:
+        0 12px 32px rgba(0,0,0,0.16);
+    }
+
+    #projects.jd14 {
+      padding-block: clamp(64px,7vw,100px);
+      background: var(--jd14-surface);
+    }
+
+    .jd14-container {
+      width: 100%;
+      max-width: 1280px;
+
+      margin-inline: auto;
+      padding-inline: 32px;
+    }
+
+    .jd14-header {
+      max-width: 720px;
+      margin-inline: auto;
+
+      text-align: center;
+    }
+
+    .jd14-label {
+      display: inline-block;
+
+      margin-bottom: 12px;
+
+      color: var(--jd14-green);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .jd14-heading {
+      font-size: clamp(32px,3vw,42px);
+      font-weight: 800;
+
+      color: var(--jd14-heading);
+
+      line-height: 1.3;
+      letter-spacing: -0.035em;
+    }
+
+    html[dir="rtl"] .jd14-heading {
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+
+    .jd14-accent {
+      color: var(--jd14-green);
+    }
+
+    .jd14-intro {
+      max-width: 580px;
+
+      margin-top: 14px;
+      margin-inline: auto;
+
+      color: var(--jd14-body);
+
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    /* FILTERS */
+
+    .jd14-filters {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+      margin-block: 30px 40px;
+    }
+
+    .jd14-filter {
+      padding: 11px 20px;
+
+      min-height: 44px;
+
+      border-radius: 999px;
+      border: 1px solid var(--jd14-border);
+
+      color: var(--jd14-body);
+      background: var(--jd14-soft);
+
+      font-size: 14px;
+      font-weight: 700;
+
+      cursor: pointer;
+
+      transition:
+        color 0.22s ease,
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .jd14-filter:hover {
+      color: var(--jd14-blue);
+      border-color: var(--jd14-blue);
+
+      transform: translateY(-2px);
+    }
+
+    .jd14-filter[aria-pressed="true"] {
+      color: #ffffff;
+      background: #0d6efd;
+      border-color: #0d6efd;
+
+      box-shadow:
+        0 7px 18px rgba(13,110,253,0.20);
+    }
+
+    /* PROJECT COLORS */
+
+    [data-project-category="web"] {
+      --project-accent: #0d6efd;
+      --project-color: #075acb;
+      --project-soft: #eaf3ff;
+      --project-border: #bfdbfe;
+    }
+
+    [data-project-category="automation"] {
+      --project-accent: #00a864;
+      --project-color: #047857;
+      --project-soft: #e8fbf2;
+      --project-border: #a7f3d0;
+    }
+
+    [data-project-category="bots"] {
+      --project-accent: #7c3aed;
+      --project-color: #6d28d9;
+      --project-soft: #f3eeff;
+      --project-border: #ddd6fe;
+    }
+
+    html.dark [data-project-category="web"] {
+      --project-accent: #60a5fa;
+      --project-color: #93c5fd;
+      --project-soft: #152d50;
+      --project-border: #254a77;
+    }
+
+    html.dark [data-project-category="automation"] {
+      --project-accent: #34d399;
+      --project-color: #6ee7b7;
+      --project-soft: #10382e;
+      --project-border: #195542;
+    }
+
+    html.dark [data-project-category="bots"] {
+      --project-accent: #a78bfa;
+      --project-color: #c4b5fd;
+      --project-soft: #2a214a;
+      --project-border: #493576;
+    }
+
+    /* GRID */
+
+    .jd14-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(3,minmax(0,1fr));
+
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .jd14-grid.jd14-single {
+      grid-template-columns: minmax(0,420px);
+      justify-content: center;
+    }
+
+    .jd14-project[hidden] {
+      display: none !important;
+    }
+
+    .jd14-project {
+      min-width: 0;
+
+      animation:
+        jd14-appear 0.42s ease both;
+    }
+
+    @keyframes jd14-appear {
+
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* CARD */
+
+    .jd14-card {
+      display: flex;
+      flex-direction: column;
+
+      height: 100%;
+      position: relative;
+
+      overflow: hidden;
+
+      border-radius: 26px;
+      border: 1px solid var(--jd14-border);
+
+      background: var(--jd14-surface);
+      box-shadow: var(--jd14-shadow);
+
+      transition:
+        transform 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+    }
+
+    .jd14-card:hover,
+    .jd14-card:focus-within {
+      transform: translateY(-6px);
+
+      border-color: var(--project-border);
+
+      box-shadow:
+        0 22px 40px -12px rgba(15,23,42,0.16);
+    }
+
+    .jd14-image {
+      position: relative;
+
+      width: 100%;
+      aspect-ratio: 16 / 10;
+
+      overflow: hidden;
+
+      background: var(--jd14-soft);
+
+      border-bottom: 1px solid var(--jd14-border);
+    }
+
+    .jd14-image img {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+      object-position: center top;
+
+      transition:
+        transform 0.55s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .jd14-card:hover .jd14-image img {
+      transform: scale(1.055);
+    }
+
+    .jd14-fallback {
+      position: absolute;
+      inset: 0;
+
+      display: flex;
+      flex-direction: column;
+
+      align-items: center;
+      justify-content: center;
+
+      gap: 12px;
+
+      padding: 20px;
+      text-align: center;
+
+      background: var(--project-soft);
+      color: var(--project-color);
+
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .jd14-fallback[hidden] {
+      display: none !important;
+    }
+
+    .jd14-fallback svg {
+      width: 45px;
+      height: 45px;
+    }
+
+    /* STATUS */
+
+    .jd14-status {
+
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+
+      width: fit-content;
+
+      padding: 7px 11px;
+
+      font-size: 11px;
+      font-weight: 800;
+
+      line-height: 1.4;
+
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .jd14-status::before {
+      content: "";
+
+      width: 7px;
+      height: 7px;
+
+      flex-shrink: 0;
+
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .jd14-image .jd14-status {
+      position: absolute;
+
+      top: 15px;
+      inset-inline-start: 15px;
+
+      z-index: 2;
+
+      max-width: calc(100% - 75px);
+
+      box-shadow:
+        0 4px 10px rgba(15,23,42,0.09);
+    }
+
+    .jd14-status[data-status="live"] {
+      background: #ecfdf5;
+      color: #047857;
+
+      border-color: #a7f3d0;
+    }
+
+    .jd14-status[data-status="completed"] {
+      background: #eff6ff;
+      color: #1d4ed8;
+
+      border-color: #bfdbfe;
+    }
+
+    .jd14-status[data-status="development"] {
+      background: #fffbeb;
+      color: #92400e;
+
+      border-color: #fde68a;
+    }
+
+    html.dark .jd14-status[data-status="live"] {
+      background: #10382e;
+      color: #6ee7b7;
+
+      border-color: #195542;
+    }
+
+    html.dark .jd14-status[data-status="completed"] {
+      background: #152d50;
+      color: #93c5fd;
+
+      border-color: #254a77;
+    }
+
+    html.dark .jd14-status[data-status="development"] {
+      background: #422f12;
+      color: #fcd34d;
+
+      border-color: #735421;
+    }
+
+    .jd14-image-arrow {
+      position: absolute;
+
+      top: 15px;
+      inset-inline-end: 15px;
+
+      width: 34px;
+      height: 34px;
+
+      border-radius: 50%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      color: #0f172a;
+      background: rgba(255,255,255,0.92);
+
+      box-shadow:
+        0 4px 12px rgba(15,23,42,0.12);
+    }
+
+    .jd14-image-arrow svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    html[dir="rtl"] .jd14-image-arrow svg {
+      transform: scaleX(-1);
+    }
+
+    /* CARD BODY */
+
+    .jd14-card-body {
+      display: flex;
+      flex-direction: column;
+
+      flex: 1;
+
+      padding: 25px;
+    }
+
+    .jd14-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+
+      color: var(--project-color);
+
+      font-size: 12px;
+      font-weight: 800;
+
+      line-height: 1.5;
+      text-transform: uppercase;
+
+      letter-spacing: 0.035em;
+    }
+
+    html[dir="rtl"] .jd14-category {
+      letter-spacing: 0;
+    }
+
+    .jd14-category svg {
+      width: 17px;
+      height: 17px;
+
+      flex-shrink: 0;
+    }
+
+    .jd14-card-title {
+      margin-top: 12px;
+
+      color: var(--jd14-heading);
+
+      font-size: 21px;
+      font-weight: 800;
+
+      line-height: 1.4;
+    }
+
+    .jd14-card-description {
+      margin-top: 12px;
+
+      font-size: 15px;
+      line-height: 1.8;
+
+      color: var(--jd14-body);
+    }
+
+    .jd14-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+
+      gap: 7px;
+    }
+
+    .jd14-card-body .jd14-tags {
+      margin-block: 20px 24px;
+    }
+
+    .jd14-tag {
+      display: inline-flex;
+      align-items: center;
+
+      padding: 6px 11px;
+
+      border-radius: 999px;
+
+      background: var(--jd14-soft);
+      color: var(--jd14-body);
+
+      border: 1px solid var(--jd14-border);
+
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .jd14-case-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      margin-top: auto;
+      padding-top: 19px;
+
+      width: 100%;
+
+      border-top: 1px solid var(--jd14-border);
+
+      color: var(--project-color);
+
+      font-size: 14px;
+      font-weight: 800;
+
+      cursor: pointer;
+    }
+
+    .jd14-case-button::after {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      z-index: 3;
+
+      border-radius: 26px;
+    }
+
+    .jd14-case-button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* BOTTOM CTA */
+
+    .jd14-cta {
+      margin-top: 42px;
+      text-align: center;
+    }
+
+    .jd14-cta h3 {
+      color: var(--jd14-heading);
+
+      font-size: 22px;
+      font-weight: 800;
+
+      line-height: 1.5;
+    }
+
+    .jd14-cta p {
+      margin-top: 8px;
+
+      font-size: 15px;
+      line-height: 1.8;
+
+      color: var(--jd14-body);
+    }
+
+    .jd14-cta .jd14-btn {
+      margin-top: 20px;
+    }
+
+    /* COMMON BUTTONS */
+
+    .jd14-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 9px;
+
+      min-height: 47px;
+
+      padding: 12px 21px;
+
+      border: 1px solid transparent;
+      border-radius: 999px;
+
+      font-size: 14px;
+      font-weight: 700;
+
+      cursor: pointer;
+
+      transition:
+        background-color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .jd14-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .jd14-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .jd14-btn-primary {
+      background: #0d6efd;
+      color: #ffffff;
+
+      box-shadow:
+        0 7px 20px rgba(13,110,253,0.20);
+    }
+
+    .jd14-btn-primary:hover {
+      background: #0a58ca;
+    }
+
+    .jd14-btn-secondary {
+      background: var(--jd14-soft);
+
+      border-color: var(--jd14-border);
+      color: var(--jd14-heading);
+    }
+
+    .jd14-btn-secondary:hover {
+      color: var(--jd14-blue);
+      border-color: var(--jd14-blue);
+    }
+
+    /* CASE STUDY MODAL */
+
+    #projectModal .jd14-modal {
+      width: 100%;
+      max-width: 820px;
+
+      position: relative;
+
+      max-height: 90vh;
+      max-height: 90dvh;
+
+      overflow-y: auto;
+      overscroll-behavior: contain;
+
+      border-radius: 28px;
+      border: 1px solid var(--jd14-border);
+
+      background: var(--jd14-surface);
+
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.25);
+    }
+
+    .jd14-modal-header {
+      position: sticky;
+      top: 0;
+
+      z-index: 5;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 16px;
+
+      padding: 15px 24px;
+
+      border-bottom: 1px solid var(--jd14-border);
+
+      background: var(--jd14-surface);
+    }
+
+    .jd14-modal-close {
+      width: 39px;
+      height: 39px;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      flex-shrink: 0;
+
+      border-radius: 50%;
+
+      color: var(--jd14-body);
+      background: var(--jd14-soft);
+
+      cursor: pointer;
+    }
+
+    .jd14-modal-close:hover {
+      color: var(--jd14-blue);
+    }
+
+    .jd14-modal-close svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .jd14-modal-body {
+      padding: 26px 30px 30px;
+    }
+
+    .jd14-modal-image {
+      position: relative;
+
+      overflow: hidden;
+
+      width: 100%;
+      aspect-ratio: 16 / 8.5;
+
+      border-radius: 20px;
+      border: 1px solid var(--jd14-border);
+
+      background: var(--jd14-soft);
+    }
+
+    .jd14-modal-image img {
+      width: 100%;
+      height: 100%;
+
+      display: block;
+
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .jd14-modal-image img[hidden] {
+      display: none !important;
+    }
+
+    .jd14-enlarge {
+      position: absolute;
+
+      bottom: 14px;
+      inset-inline-end: 14px;
+
+      z-index: 2;
+
+      width: 42px;
+      height: 42px;
+
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+
+      color: #ffffff;
+      background: rgba(15,23,42,0.78);
+
+      border-radius: 13px;
+      cursor: pointer;
+    }
+
+    .jd14-enlarge svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .jd14-enlarge:disabled,
+    #projectModal .jd14-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .jd14-modal-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .jd14-modal-title {
+      margin-top: 14px;
+
+      color: var(--jd14-heading);
+
+      font-size: clamp(24px,3vw,32px);
+      font-weight: 800;
+
+      line-height: 1.4;
+    }
+
+    .jd14-section-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+
+      margin-top: 26px;
+      margin-bottom: 12px;
+
+      color: var(--jd14-heading);
+
+      font-size: 17px;
+      font-weight: 800;
+
+      line-height: 1.5;
+    }
+
+    .jd14-section-title svg {
+      width: 20px;
+      height: 20px;
+
+      color: var(--project-color);
+    }
+
+    .jd14-text {
+      color: var(--jd14-body);
+
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    /* Challenge and solution */
+
+    .jd14-comparison {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .jd14-comparison-card {
+      padding: 20px;
+
+      background: var(--jd14-soft);
+
+      border-radius: 18px;
+      border: 1px solid var(--jd14-border);
+    }
+
+    .jd14-comparison-card h4 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+
+      color: var(--jd14-heading);
+
+      font-size: 16px;
+      font-weight: 800;
+
+      margin-bottom: 10px;
+    }
+
+    .jd14-comparison-card h4 svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .jd14-challenge h4 svg {
+      color: #d97706;
+    }
+
+    .jd14-solution h4 svg {
+      color: var(--jd14-green);
+    }
+
+    .jd14-comparison-card p {
+      color: var(--jd14-body);
+
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* Workflow */
+
+    .jd14-workflow {
+      display: flex;
+      align-items: stretch;
+
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .jd14-workflow-step {
+      display: flex;
+      flex: 1;
+
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      gap: 10px;
+
+      padding: 17px 10px;
+      min-width: 0;
+
+      text-align: center;
+
+      border: 1px solid var(--project-border);
+      border-radius: 16px;
+
+      background: var(--project-soft);
+    }
+
+    .jd14-step-number {
+      width: 34px;
+      height: 34px;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: var(--jd14-surface);
+      color: var(--project-color);
+
+      font-size: 13px;
+      font-weight: 800;
+
+      direction: ltr;
+    }
+
+    .jd14-step-text {
+      color: var(--project-color);
+
+      font-size: 13px;
+      font-weight: 700;
+
+      line-height: 1.6;
+    }
+
+    .jd14-workflow-arrow {
+      display: inline-flex;
+      align-items: center;
+
+      flex-shrink: 0;
+
+      color: var(--project-color);
+    }
+
+    .jd14-workflow-arrow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .jd14-workflow-note {
+      margin-top: 9px;
+
+      color: var(--jd14-muted);
+      font-size: 12px;
+
+      line-height: 1.6;
+    }
+
+    /* Features */
+
+    .jd14-features {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+      gap: 12px 20px;
+
+      list-style: none;
+      padding: 0;
+    }
+
+    .jd14-features li {
+      display: flex;
+      align-items: flex-start;
+
+      gap: 9px;
+
+      color: var(--jd14-body);
+
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .jd14-features li svg {
+      width: 18px;
+      height: 18px;
+
+      flex-shrink: 0;
+      margin-top: 3px;
+
+      color: var(--project-color);
+    }
+
+    /* Project status */
+
+    .jd14-status-panel {
+      margin-top: 25px;
+      padding: 18px 20px;
+
+      border: 1px solid var(--jd14-border);
+      border-radius: 18px;
+
+      background: var(--jd14-soft);
+    }
+
+    .jd14-status-panel h4 {
+      color: var(--jd14-heading);
+
+      font-size: 15px;
+      font-weight: 800;
+
+      margin-bottom: 7px;
+    }
+
+    .jd14-status-panel p {
+      color: var(--jd14-body);
+
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* Modal actions */
+
+    .jd14-modal-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+
+      gap: 12px;
+
+      margin-top: 25px;
+      padding-top: 22px;
+
+      border-top: 1px solid var(--jd14-border);
+    }
+
+    .jd14-external-links {
+      display: flex;
+      flex-wrap: wrap;
+
+      gap: 12px;
+    }
+
+    .jd14-external-links:empty {
+      display: none;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1023px) {
+
+      .jd14-container {
+        padding-inline: 24px;
+      }
+
+      .jd14-grid {
+        grid-template-columns:
+          repeat(2,minmax(0,1fr));
+      }
+
+      .jd14-grid:not(.jd14-single)
+      .jd14-project:last-child {
+        grid-column: 1 / -1;
+
+        width: 100%;
+        max-width: 480px;
+
+        justify-self: center;
+      }
+    }
+
+    @media (max-width: 767px) {
+
+      #projects.jd14 {
+        padding-block: 58px;
+      }
+
+      .jd14-container {
+        padding-inline: 20px;
+      }
+
+      .jd14-grid {
+        grid-template-columns: minmax(0,1fr);
+        gap: 22px;
+      }
+
+      .jd14-grid .jd14-project,
+      .jd14-grid:not(.jd14-single)
+      .jd14-project:last-child {
+        width: 100%;
+        max-width: 520px;
+
+        margin-inline: auto;
+      }
+
+      .jd14-filters {
+        gap: 8px;
+        margin-block: 24px 30px;
+      }
+
+      .jd14-filter {
+        padding: 10px 15px;
+        font-size: 13px;
+      }
+
+      .jd14-intro {
+        font-size: 15px;
+      }
+
+      .jd14-card-body {
+        padding: 22px;
+      }
+
+      .jd14-modal-header {
+        padding: 13px 18px;
+      }
+
+      .jd14-modal-body {
+        padding: 20px;
+      }
+
+      .jd14-comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .jd14-features {
+        grid-template-columns: 1fr;
+      }
+
+      .jd14-modal-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .jd14-modal-actions .jd14-btn {
+        width: 100%;
+      }
+
+      .jd14-external-links {
+        flex-direction: column;
+      }
+
+      .jd14-modal-image {
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    @media (max-width: 540px) {
+
+      .jd14-workflow {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .jd14-workflow-step {
+        flex-direction: row;
+        justify-content: flex-start;
+
+        padding: 13px 15px;
+      }
+
+      .jd14-workflow-arrow {
+        justify-content: center;
+      }
+
+      .jd14-workflow-arrow svg,
+      html[dir="rtl"]
+      .jd14-workflow-arrow svg {
+        transform: rotate(90deg) !important;
+      }
+
+      .jd14-modal-body {
+        padding: 17px;
+      }
+
+      .jd14-modal-title {
+        font-size: 23px;
+      }
+
+      .jd14-comparison-card {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 379px) {
+
+      .jd14-container {
+        padding-inline: 16px;
+      }
+
+      .jd14-filter {
+        font-size: 12px;
+        padding-inline: 12px;
+      }
+
+      .jd14-card-body {
+        padding: 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .jd14-project {
+        animation: none !important;
+      }
+
+      .jd14-card,
+      .jd14-image img,
+      .jd14-filter,
+      .jd14-btn {
+        transition: none !important;
+      }
+
+      .jd14-card:hover,
+      .jd14-card:focus-within,
+      .jd14-card:hover .jd14-image img {
+        transform: none !important;
+      }
+    }
+
+
+
+
+    /* =====================================================
+       JABER DIGITAL V1.4.1
+       JABERSTORE CASE STUDY
+       ===================================================== */
+
+    .jd141-card-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      margin-bottom: 20px;
+      margin-top: -6px;
+
+      color: var(--jd14-muted);
+
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .jd141-card-role svg {
+      width: 16px;
+      height: 16px;
+
+      color: var(--project-color);
+      flex-shrink: 0;
+    }
+
+    #jd141Role[hidden],
+    #jd141Details[hidden] {
+      display: none !important;
+    }
+
+    .jd141-role {
+      margin-top: 24px;
+      padding: 21px;
+
+      background: var(--project-soft);
+
+      border: 1px solid var(--project-border);
+      border-radius: 20px;
+    }
+
+    .jd141-role-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+
+      color: var(--project-color);
+
+      font-size: 13px;
+      font-weight: 800;
+
+      margin-bottom: 12px;
+    }
+
+    .jd141-role-label svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .jd141-role h4 {
+      color: var(--jd14-heading);
+
+      font-size: 19px;
+      font-weight: 800;
+
+      line-height: 1.5;
+
+      margin-bottom: 10px;
+    }
+
+    .jd141-role p {
+      font-size: 14px;
+      line-height: 1.85;
+
+      color: var(--jd14-body);
+    }
+
+    .jd141-role-note {
+      margin-top: 16px;
+
+      padding-top: 14px;
+
+      border-top: 1px solid var(--project-border);
+
+      font-weight: 600;
+    }
+
+    .jd141-list {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+      gap: 11px 18px;
+
+      padding: 0;
+      margin-top: 16px;
+
+      list-style: none;
+    }
+
+    .jd141-list li {
+      display: flex;
+      align-items: flex-start;
+
+      gap: 8px;
+
+      color: var(--jd14-body);
+
+      font-size: 14px;
+      font-weight: 600;
+
+      line-height: 1.7;
+    }
+
+    .jd141-list li svg {
+      flex-shrink: 0;
+
+      width: 17px;
+      height: 17px;
+
+      margin-top: 3px;
+
+      color: var(--project-color);
+    }
+
+    .jd141-support-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+      gap: 16px;
+    }
+
+    .jd141-panel {
+      padding: 20px;
+
+      border: 1px solid var(--jd14-border);
+      border-radius: 18px;
+
+      background: var(--jd14-soft);
+    }
+
+    .jd141-panel-heading {
+      display: flex;
+      align-items: center;
+
+      gap: 9px;
+
+      color: var(--jd14-heading);
+
+      font-size: 15px;
+      font-weight: 800;
+
+      line-height: 1.6;
+    }
+
+    .jd141-panel-heading svg {
+      width: 21px;
+      height: 21px;
+
+      color: var(--project-color);
+
+      flex-shrink: 0;
+    }
+
+    .jd141-support-grid .jd141-list {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .jd141-methods {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+
+      gap: 9px;
+
+      margin-top: 15px;
+    }
+
+    .jd141-method {
+      display: inline-flex;
+      align-items: center;
+
+      padding: 8px 12px;
+
+      border-radius: 12px;
+      border: 1px solid var(--jd14-border);
+
+      background: var(--jd14-surface);
+
+      color: var(--jd14-heading);
+
+      font-size: 13px;
+      font-weight: 700;
+
+      direction: ltr;
+    }
+
+    .jd141-note {
+      display: flex;
+      align-items: flex-start;
+
+      gap: 9px;
+
+      margin-top: 16px;
+
+      font-size: 13px;
+      line-height: 1.8;
+
+      color: var(--jd14-body);
+    }
+
+    .jd141-note svg {
+      width: 17px;
+      height: 17px;
+
+      flex-shrink: 0;
+
+      margin-top: 3px;
+
+      color: var(--project-color);
+    }
+
+    /* Wallet funding steps */
+
+    .jd141-funding-flow {
+      display: grid;
+
+      grid-template-columns:
+        repeat(4,minmax(0,1fr));
+
+      gap: 10px;
+    }
+
+    .jd141-funding-step {
+      position: relative;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      gap: 12px;
+
+      padding: 17px 10px;
+
+      border-radius: 16px;
+      border: 1px solid var(--project-border);
+
+      background: var(--project-soft);
+
+      text-align: center;
+    }
+
+    .jd141-step-number {
+      width: 33px;
+      height: 33px;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: var(--jd14-surface);
+      color: var(--project-color);
+
+      font-size: 13px;
+      font-weight: 800;
+
+      direction: ltr;
+    }
+
+    .jd141-step-label {
+      color: var(--project-color);
+
+      font-size: 13px;
+      font-weight: 700;
+
+      line-height: 1.65;
+    }
+
+    /* Order lifecycle */
+
+    .jd141-order-flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      gap: 9px;
+
+      padding: 22px 16px;
+
+      background: var(--jd14-soft);
+
+      border: 1px solid var(--jd14-border);
+      border-radius: 20px;
+    }
+
+    .jd141-state {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 8px;
+
+      width: 100%;
+      max-width: 240px;
+
+      padding: 12px 16px;
+
+      border: 1px solid transparent;
+      border-radius: 14px;
+
+      font-size: 14px;
+      font-weight: 800;
+
+      text-align: center;
+    }
+
+    .jd141-state::before {
+      content: "";
+
+      width: 8px;
+      height: 8px;
+
+      flex-shrink: 0;
+
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .jd141-state[data-state="draft"] {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+
+    .jd141-state[data-state="processing"] {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .jd141-state[data-state="submitted"] {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border-color: #ddd6fe;
+    }
+
+    .jd141-state[data-state="completed"] {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .jd141-state[data-state="refunded"] {
+      background: #fff7ed;
+      color: #c2410c;
+      border-color: #fed7aa;
+    }
+
+    html.dark .jd141-state[data-state="draft"] {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+
+    html.dark .jd141-state[data-state="processing"] {
+      background: #152d50;
+      color: #93c5fd;
+      border-color: #254a77;
+    }
+
+    html.dark .jd141-state[data-state="submitted"] {
+      background: #2a214a;
+      color: #c4b5fd;
+      border-color: #493576;
+    }
+
+    html.dark .jd141-state[data-state="completed"] {
+      background: #10382e;
+      color: #6ee7b7;
+      border-color: #195542;
+    }
+
+    html.dark .jd141-state[data-state="refunded"] {
+      background: #442516;
+      color: #fdba74;
+      border-color: #7c3b1f;
+    }
+
+    .jd141-flow-arrow {
+      display: flex;
+      justify-content: center;
+
+      color: var(--jd14-muted);
+    }
+
+    .jd141-flow-arrow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .jd141-final-states {
+      display: flex;
+      justify-content: center;
+
+      width: 100%;
+      max-width: 480px;
+
+      gap: 15px;
+    }
+
+    .jd141-final-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      flex: 1;
+      gap: 8px;
+    }
+
+    .jd141-bot-link {
+      background: #087eaf !important;
+      color: #ffffff !important;
+      border-color: #087eaf !important;
+    }
+
+    .jd141-bot-link:hover {
+      background: #066b95 !important;
+    }
+
+    @media (max-width: 700px) {
+
+      .jd141-funding-flow {
+        grid-template-columns:
+          repeat(2,minmax(0,1fr));
+      }
+
+      .jd141-support-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .jd141-list {
+        grid-template-columns: 1fr;
+      }
+
+      .jd141-role,
+      .jd141-panel {
+        padding: 17px;
+      }
+
+      .jd141-role h4 {
+        font-size: 17px;
+      }
+
+      .jd141-final-states {
+        gap: 9px;
+      }
+
+      .jd141-state {
+        font-size: 13px;
+        padding: 11px 8px;
+      }
+    }
+
+    @media (max-width: 380px) {
+
+      .jd141-funding-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .jd141-funding-step {
+        flex-direction: row;
+        text-align: start;
+      }
+
+      .jd141-step-number {
+        flex-shrink: 0;
+      }
+
+      .jd141-final-states {
+        flex-direction: column;
+      }
+    }
+
+
+
+
+    /* =====================================================
+       JABER DIGITAL V1.4.2
+       PROJECT COLLECTION EXPANSION
+       ===================================================== */
+
+    .jd142-filter-count {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+
+      min-width: 23px;
+      height: 23px;
+
+      padding-inline: 6px;
+      margin-inline-start: 7px;
+
+      border-radius: 999px;
+
+      background: rgba(100,116,139,0.12);
+
+      font-size: 11px;
+      font-weight: 800;
+
+      direction: ltr;
+    }
+
+    .jd14-filter[aria-pressed="true"]
+    .jd142-filter-count {
+      background: rgba(255,255,255,0.23);
+    }
+
+    .jd142-featured {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+
+      position: absolute;
+
+      bottom: 14px;
+      inset-inline-start: 14px;
+
+      z-index: 2;
+
+      padding: 7px 11px;
+
+      border-radius: 999px;
+
+      background: #fff8e5;
+      color: #92400e;
+
+      border: 1px solid #fde68a;
+
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .jd142-featured svg {
+      width: 13px;
+      height: 13px;
+      fill: #fbbf24;
+    }
+
+    html.dark .jd142-featured {
+      background: #422f12;
+      color: #fcd34d;
+      border-color: #735421;
+    }
+
+    .jd14-status[data-status="tested"] {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    html.dark .jd14-status[data-status="tested"] {
+      background: #10382e;
+      color: #6ee7b7;
+      border-color: #195542;
+    }
+
+    .jd14-status[data-status="concept"] {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    html.dark .jd14-status[data-status="concept"] {
+      background: #152d50;
+      color: #93c5fd;
+      border-color: #254a77;
+    }
+
+    .jd142-expand-wrap {
+      display: flex;
+      justify-content: center;
+
+      margin-top: 32px;
+    }
+
+    .jd142-expand-wrap[hidden],
+    #jd142Details[hidden],
+    #jd142RoleBox[hidden],
+    #jd142IllustrationNote[hidden] {
+      display: none !important;
+    }
+
+    .jd142-expand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 12px;
+
+      padding: 14px 25px;
+
+      min-height: 50px;
+
+      border: 1px solid var(--jd14-border);
+      border-radius: 999px;
+
+      background: var(--jd14-soft);
+      color: var(--jd14-heading);
+
+      font-size: 14px;
+      font-weight: 800;
+
+      cursor: pointer;
+
+      transition:
+        transform 0.24s ease,
+        color 0.24s ease,
+        border-color 0.24s ease;
+    }
+
+    .jd142-expand:hover {
+      color: var(--jd14-blue);
+      border-color: var(--jd14-blue);
+      transform: translateY(-2px);
+    }
+
+    .jd142-expand svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.24s ease;
+    }
+
+    .jd142-expand[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .jd142-info-box {
+      margin-top: 22px;
+      padding: 20px;
+
+      border-radius: 18px;
+
+      background: var(--jd14-soft);
+      border: 1px solid var(--jd14-border);
+    }
+
+    .jd142-role-box {
+      background: var(--project-soft);
+      border-color: var(--project-border);
+    }
+
+    .jd142-info-box h4 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+
+      margin-bottom: 10px;
+
+      color: var(--jd14-heading);
+
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .jd142-info-box h4 svg {
+      width: 19px;
+      height: 19px;
+
+      flex-shrink: 0;
+
+      color: var(--project-color);
+    }
+
+    .jd142-info-box p {
+      color: var(--jd14-body);
+
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .jd142-illustration-note {
+      margin-top: 8px;
+
+      color: var(--jd14-muted);
+
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .jd14-grid.jd142-two {
+      grid-template-columns:
+        repeat(2,minmax(0,420px));
+
+      justify-content: center;
+    }
+
+    @media (min-width:768px) and (max-width:1023px) {
+
+      #jd14ProjectGrid.jd14-grid
+      .jd14-project:last-child {
+        grid-column: auto;
+
+        max-width: none;
+        width: 100%;
+      }
+
+      #jd14ProjectGrid.jd14-grid.jd14-single {
+        grid-template-columns: minmax(0,420px);
+      }
+    }
+
+    @media (max-width:767px) {
+
+      .jd14-grid.jd142-two {
+        grid-template-columns: minmax(0,1fr);
+      }
+
+      .jd14-filters {
+        display: grid;
+
+        grid-template-columns:
+          repeat(2,minmax(0,1fr));
+
+        gap: 10px;
+      }
+
+      .jd14-filter {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 10px 8px;
+        min-width: 0;
+      }
+
+      .jd142-filter-count {
+        min-width: 21px;
+        height: 21px;
+
+        margin-inline-start: 5px;
+      }
+
+      .jd142-info-box {
+        padding: 16px;
+      }
+
+      .jd142-expand {
+        width: 100%;
+        max-width: 380px;
+      }
+    }
+
+
 </style>
 </head>
 <body class="antialiased selection:bg-brand-blue/15 selection:text-brand-blue">
@@ -3819,137 +5833,1644 @@
 
 
   <!-- ==================== 5. PROJECTS ==================== -->
-  <section id="projects" class="py-16 lg:py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Header Row -->
-      <div class="mb-10">
-        <p data-i18n="projects.label" class="text-brand-green font-bold text-sm mb-1.5">— My Projects</p>
-        <h2 data-i18n="projects.heading" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Featured Work</h2>
+  
+
+  <section
+    id="projects"
+    class="jd14"
+    aria-labelledby="jd14Heading">
+
+    <div class="jd14-container">
+
+      <div class="jd14-header">
+
+        <span
+          class="jd14-label"
+          data-i18n="projects.label">
+
+          — My Projects
+
+        </span>
+
+        <h2
+          id="jd14Heading"
+          class="jd14-heading"
+          data-i18n-html="projects.heading">
+
+          Selected <span class="jd14-accent">Projects</span>
+
+        </h2>
+
+        <p
+          class="jd14-intro"
+          data-i18n="projects.intro">
+
+          A selection of my work in web development, automation, and practical software solutions.
+
+        </p>
+
       </div>
 
-      <!-- 3-Column Project Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-        
-        <!-- Project 1: Jaber Digital -->
-        <article
-          role="button"
-          tabindex="0"
-          onclick="openProjectModal('jaber-digital')"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('jaber-digital');}"
-          aria-label="View details for Jaber Digital"
-          class="reveal-item bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-card hover-lift group flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-blue/40"
+      <div
+        id="jd14Filters"
+        class="jd14-filters"
+        role="group"
+        aria-label="Filter projects">
+
+        <button
+          type="button"
+          class="jd14-filter"
+          data-project-filter="all"
+          aria-pressed="true"
+          aria-controls="jd14ProjectGrid">
+
+          <span data-i18n="projects.filterAll">
+            All Projects
+          </span>
+
+          <span
+            class="jd142-filter-count"
+            data-count-category="all">
+
+            8
+
+          </span>
+
+        </button>
+
+    
+
+        <button
+          type="button"
+          class="jd14-filter"
+          data-project-filter="web"
+          aria-pressed="false"
+          aria-controls="jd14ProjectGrid">
+
+          <span data-i18n="projects.filterWeb">
+            Websites
+          </span>
+
+          <span
+            class="jd142-filter-count"
+            data-count-category="web">
+
+            2
+
+          </span>
+
+        </button>
+
+    
+
+        <button
+          type="button"
+          class="jd14-filter"
+          data-project-filter="automation"
+          aria-pressed="false"
+          aria-controls="jd14ProjectGrid">
+
+          <span data-i18n="projects.filterAutomation">
+            Automation
+          </span>
+
+          <span
+            class="jd142-filter-count"
+            data-count-category="automation">
+
+            5
+
+          </span>
+
+        </button>
+
+    
+
+        <button
+          type="button"
+          class="jd14-filter"
+          data-project-filter="bots"
+          aria-pressed="false"
+          aria-controls="jd14ProjectGrid">
+
+          <span data-i18n="projects.filterBots">
+            Telegram Bots
+          </span>
+
+          <span
+            class="jd142-filter-count"
+            data-count-category="bots">
+
+            1
+
+          </span>
+
+        </button>
+
+    </div>
+
+      <div
+        id="jd14FilterStatus"
+        class="sr-only"
+        role="status"
+        aria-live="polite">
+      </div>
+
+      <div
+        id="jd14ProjectGrid"
+        class="jd14-grid">
+
+      <div
+        class="jd14-project"
+        data-project-id="rawasi"
+        data-project-category="web"
+        data-featured="true"
         >
-          <div class="aspect-[16/10] w-full overflow-hidden bg-slate-100 relative">
+
+        <article class="jd14-card">
+
+          <div class="jd14-image">
+
             <img
-              src="JaberDigital.png"
-              onerror="this.onerror=null; this.src='https://placehold.co/800x500/0d6efd/ffffff?text=Jaber+Digital';"
-              alt="Jaber Digital Portfolio Screenshot"
-              class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+              src="assets/projects/rawasi/cover.svg"
+              alt="Rawasi Construction"
               loading="lazy"
+              decoding="async"
+              width="800"
+              height="500"
+              onerror="
+                this.style.display='none';
+                this.nextElementSibling.hidden=false;
+              "
             />
+
+            <div
+              hidden
+              class="jd14-fallback">
+
+              <i
+                data-lucide="building-2"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.rawasi.title">
+
+                Rawasi Construction
+
+              </span>
+
+            </div>
+
+            <span
+              class="jd14-status"
+              data-status="concept"
+              data-i18n="jd14.rawasi.status">
+
+              Concept · Unpublished
+
+            </span>
+
+            
+
+          <span class="jd142-featured">
+
+            <i
+              data-lucide="star"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="jd142.featured">
+              Featured
+            </span>
+
+          </span>
+
+        
+
+            <span
+              class="jd14-image-arrow"
+              aria-hidden="true">
+
+              <i data-lucide="arrow-up-right"></i>
+
+            </span>
+
           </div>
 
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span data-i18n="proj1.badge" class="text-xs font-bold text-brand-blue uppercase tracking-wide">Personal Brand &amp; Digital Studio</span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70 whitespace-nowrap shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                <span data-i18n="proj1.status">In Development</span>
+          <div class="jd14-card-body">
+
+            <div class="jd14-category">
+
+              <i
+                data-lucide="building-2"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.rawasi.category">
+
+                Corporate Website
+
               </span>
+
             </div>
-            <h3 class="font-extrabold text-slate-900 text-lg mb-2">Jaber Digital</h3>
-            <p data-i18n="proj1.desc" class="text-sm text-slate-600 leading-relaxed">
-              My personal digital studio and portfolio, bringing together web development, AI automation, and digital products in one professional platform.
+
+            <h3
+              id="jd14Title-rawasi"
+              class="jd14-card-title"
+              data-i18n="jd14.rawasi.title">
+
+              Rawasi Construction
+
+            </h3>
+
+            <p
+              class="jd14-card-description"
+              data-i18n="jd14.rawasi.description">
+
+              A bilingual corporate website concept for the Saudi construction sector, featuring services, project galleries and quote requests.
+
             </p>
-            <div class="mt-auto pt-4 flex items-center gap-1.5 text-xs font-bold text-brand-blue group-hover:translate-x-0.5 transition-transform">
-              <span data-i18n="projects.viewDetails">View details</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+
+            <div class="jd14-tags">
+
+              
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.rawasi.tag0">
+
+            HTML5
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.rawasi.tag1">
+
+            CSS3
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.rawasi.tag2">
+
+            JavaScript
+
+          </span>
+
+        
+
             </div>
+
+            
+
+            <button
+              type="button"
+              class="jd14-case-button"
+              onclick="openProjectModal('rawasi')"
+              aria-haspopup="dialog"
+              aria-controls="projectModal"
+              aria-labelledby="jd14Action-rawasi jd14Title-rawasi">
+
+              <span
+                id="jd14Action-rawasi"
+                data-i18n="projects.caseStudy">
+
+                View Case Study
+
+              </span>
+
+              <i
+                data-lucide="arrow-right"
+                aria-hidden="true">
+              </i>
+
+            </button>
+
           </div>
+
         </article>
 
-        <!-- Project 2: JaberStore -->
-        <article
-          role="button"
-          tabindex="0"
-          onclick="openProjectModal('jaberstore')"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('jaberstore');}"
-          aria-label="View details for JaberStore"
-          class="reveal-item bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-card hover-lift group flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-blue/40"
+      </div>
+
+    
+
+      <div
+        class="jd14-project"
+        data-project-id="lead-management"
+        data-project-category="automation"
+        data-featured="true"
         >
-          <div class="aspect-[16/10] w-full overflow-hidden bg-slate-100 relative">
+
+        <article class="jd14-card">
+
+          <div class="jd14-image">
+
+            <img
+              src="assets/projects/lead-management/cover.svg"
+              alt="Lead Management &amp; Scoring"
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="500"
+              onerror="
+                this.style.display='none';
+                this.nextElementSibling.hidden=false;
+              "
+            />
+
+            <div
+              hidden
+              class="jd14-fallback">
+
+              <i
+                data-lucide="chart-no-axes-combined"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.lead-management.title">
+
+                Lead Management &amp; Scoring
+
+              </span>
+
+            </div>
+
+            <span
+              class="jd14-status"
+              data-status="tested"
+              data-i18n="jd14.lead-management.status">
+
+              Locally Tested
+
+            </span>
+
+            
+
+          <span class="jd142-featured">
+
+            <i
+              data-lucide="star"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="jd142.featured">
+              Featured
+            </span>
+
+          </span>
+
+        
+
+            <span
+              class="jd14-image-arrow"
+              aria-hidden="true">
+
+              <i data-lucide="arrow-up-right"></i>
+
+            </span>
+
+          </div>
+
+          <div class="jd14-card-body">
+
+            <div class="jd14-category">
+
+              <i
+                data-lucide="chart-no-axes-combined"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.lead-management.category">
+
+                n8n Automation
+
+              </span>
+
+            </div>
+
+            <h3
+              id="jd14Title-lead-management"
+              class="jd14-card-title"
+              data-i18n="jd14.lead-management.title">
+
+              Lead Management &amp; Scoring
+
+            </h3>
+
+            <p
+              class="jd14-card-description"
+              data-i18n="jd14.lead-management.description">
+
+              A rule-based workflow that scores incoming leads, classifies their priority and suggests follow-up timing.
+
+            </p>
+
+            <div class="jd14-tags">
+
+              
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.lead-management.tag0">
+
+            n8n
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.lead-management.tag1">
+
+            JavaScript
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.lead-management.tag2">
+
+            Lead Scoring
+
+          </span>
+
+        
+
+            </div>
+
+            
+
+            <button
+              type="button"
+              class="jd14-case-button"
+              onclick="openProjectModal('lead-management')"
+              aria-haspopup="dialog"
+              aria-controls="projectModal"
+              aria-labelledby="jd14Action-lead-management jd14Title-lead-management">
+
+              <span
+                id="jd14Action-lead-management"
+                data-i18n="projects.caseStudy">
+
+                View Case Study
+
+              </span>
+
+              <i
+                data-lucide="arrow-right"
+                aria-hidden="true">
+              </i>
+
+            </button>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    
+
+      <div
+        class="jd14-project"
+        data-project-id="document-assistant"
+        data-project-category="automation"
+        data-featured="true"
+        >
+
+        <article class="jd14-card">
+
+          <div class="jd14-image">
+
+            <img
+              src="assets/projects/document-assistant/cover.svg"
+              alt="Company Document Assistant"
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="500"
+              onerror="
+                this.style.display='none';
+                this.nextElementSibling.hidden=false;
+              "
+            />
+
+            <div
+              hidden
+              class="jd14-fallback">
+
+              <i
+                data-lucide="files"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.document-assistant.title">
+
+                Company Document Assistant
+
+              </span>
+
+            </div>
+
+            <span
+              class="jd14-status"
+              data-status="tested"
+              data-i18n="jd14.document-assistant.status">
+
+              Locally Tested
+
+            </span>
+
+            
+
+          <span class="jd142-featured">
+
+            <i
+              data-lucide="star"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="jd142.featured">
+              Featured
+            </span>
+
+          </span>
+
+        
+
+            <span
+              class="jd14-image-arrow"
+              aria-hidden="true">
+
+              <i data-lucide="arrow-up-right"></i>
+
+            </span>
+
+          </div>
+
+          <div class="jd14-card-body">
+
+            <div class="jd14-category">
+
+              <i
+                data-lucide="files"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.document-assistant.category">
+
+                n8n Automation
+
+              </span>
+
+            </div>
+
+            <h3
+              id="jd14Title-document-assistant"
+              class="jd14-card-title"
+              data-i18n="jd14.document-assistant.title">
+
+              Company Document Assistant
+
+            </h3>
+
+            <p
+              class="jd14-card-description"
+              data-i18n="jd14.document-assistant.description">
+
+              An Arabic keyword-based knowledge retrieval workflow that searches sample company policies and returns matching sources.
+
+            </p>
+
+            <div class="jd14-tags">
+
+              
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.document-assistant.tag0">
+
+            n8n
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.document-assistant.tag1">
+
+            JavaScript
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.document-assistant.tag2">
+
+            Knowledge Retrieval
+
+          </span>
+
+        
+
+            </div>
+
+            
+
+            <button
+              type="button"
+              class="jd14-case-button"
+              onclick="openProjectModal('document-assistant')"
+              aria-haspopup="dialog"
+              aria-controls="projectModal"
+              aria-labelledby="jd14Action-document-assistant jd14Title-document-assistant">
+
+              <span
+                id="jd14Action-document-assistant"
+                data-i18n="projects.caseStudy">
+
+                View Case Study
+
+              </span>
+
+              <i
+                data-lucide="arrow-right"
+                aria-hidden="true">
+              </i>
+
+            </button>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    
+
+      <div
+        class="jd14-project"
+        data-project-id="customer-support"
+        data-project-category="automation"
+        data-featured="false"
+        hidden>
+
+        <article class="jd14-card">
+
+          <div class="jd14-image">
+
+            <img
+              src="assets/projects/customer-support/cover.svg"
+              alt="Customer Support Assistant"
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="500"
+              onerror="
+                this.style.display='none';
+                this.nextElementSibling.hidden=false;
+              "
+            />
+
+            <div
+              hidden
+              class="jd14-fallback">
+
+              <i
+                data-lucide="headset"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.customer-support.title">
+
+                Customer Support Assistant
+
+              </span>
+
+            </div>
+
+            <span
+              class="jd14-status"
+              data-status="tested"
+              data-i18n="jd14.customer-support.status">
+
+              Locally Tested
+
+            </span>
+
+            
+
+            <span
+              class="jd14-image-arrow"
+              aria-hidden="true">
+
+              <i data-lucide="arrow-up-right"></i>
+
+            </span>
+
+          </div>
+
+          <div class="jd14-card-body">
+
+            <div class="jd14-category">
+
+              <i
+                data-lucide="headset"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.customer-support.category">
+
+                n8n Automation
+
+              </span>
+
+            </div>
+
+            <h3
+              id="jd14Title-customer-support"
+              class="jd14-card-title"
+              data-i18n="jd14.customer-support.title">
+
+              Customer Support Assistant
+
+            </h3>
+
+            <p
+              class="jd14-card-description"
+              data-i18n="jd14.customer-support.description">
+
+              A support workflow that classifies common customer inquiries and flags requests requiring human review.
+
+            </p>
+
+            <div class="jd14-tags">
+
+              
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.customer-support.tag0">
+
+            n8n
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.customer-support.tag1">
+
+            JavaScript
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.customer-support.tag2">
+
+            Rule-Based Support
+
+          </span>
+
+        
+
+            </div>
+
+            
+
+            <button
+              type="button"
+              class="jd14-case-button"
+              onclick="openProjectModal('customer-support')"
+              aria-haspopup="dialog"
+              aria-controls="projectModal"
+              aria-labelledby="jd14Action-customer-support jd14Title-customer-support">
+
+              <span
+                id="jd14Action-customer-support"
+                data-i18n="projects.caseStudy">
+
+                View Case Study
+
+              </span>
+
+              <i
+                data-lucide="arrow-right"
+                aria-hidden="true">
+              </i>
+
+            </button>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    
+
+      <div
+        class="jd14-project"
+        data-project-id="appointment-booking"
+        data-project-category="automation"
+        data-featured="false"
+        hidden>
+
+        <article class="jd14-card">
+
+          <div class="jd14-image">
+
+            <img
+              src="assets/projects/appointment-booking/cover.svg"
+              alt="Appointment Booking System"
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="500"
+              onerror="
+                this.style.display='none';
+                this.nextElementSibling.hidden=false;
+              "
+            />
+
+            <div
+              hidden
+              class="jd14-fallback">
+
+              <i
+                data-lucide="calendar-days"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.appointment-booking.title">
+
+                Appointment Booking System
+
+              </span>
+
+            </div>
+
+            <span
+              class="jd14-status"
+              data-status="tested"
+              data-i18n="jd14.appointment-booking.status">
+
+              Locally Tested
+
+            </span>
+
+            
+
+            <span
+              class="jd14-image-arrow"
+              aria-hidden="true">
+
+              <i data-lucide="arrow-up-right"></i>
+
+            </span>
+
+          </div>
+
+          <div class="jd14-card-body">
+
+            <div class="jd14-category">
+
+              <i
+                data-lucide="calendar-days"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.appointment-booking.category">
+
+                n8n Automation
+
+              </span>
+
+            </div>
+
+            <h3
+              id="jd14Title-appointment-booking"
+              class="jd14-card-title"
+              data-i18n="jd14.appointment-booking.title">
+
+              Appointment Booking System
+
+            </h3>
+
+            <p
+              class="jd14-card-description"
+              data-i18n="jd14.appointment-booking.description">
+
+              A scheduling prototype that validates appointment requests and checks booking rules and time availability.
+
+            </p>
+
+            <div class="jd14-tags">
+
+              
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.appointment-booking.tag0">
+
+            n8n
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.appointment-booking.tag1">
+
+            JavaScript
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.appointment-booking.tag2">
+
+            Scheduling
+
+          </span>
+
+        
+
+            </div>
+
+            
+
+            <button
+              type="button"
+              class="jd14-case-button"
+              onclick="openProjectModal('appointment-booking')"
+              aria-haspopup="dialog"
+              aria-controls="projectModal"
+              aria-labelledby="jd14Action-appointment-booking jd14Title-appointment-booking">
+
+              <span
+                id="jd14Action-appointment-booking"
+                data-i18n="projects.caseStudy">
+
+                View Case Study
+
+              </span>
+
+              <i
+                data-lucide="arrow-right"
+                aria-hidden="true">
+              </i>
+
+            </button>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    
+
+      <div
+        class="jd14-project"
+        data-project-id="property-assistant"
+        data-project-category="automation"
+        data-featured="false"
+        hidden>
+
+        <article class="jd14-card">
+
+          <div class="jd14-image">
+
+            <img
+              src="assets/projects/property-assistant/cover.svg"
+              alt="Real Estate Property Assistant"
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="500"
+              onerror="
+                this.style.display='none';
+                this.nextElementSibling.hidden=false;
+              "
+            />
+
+            <div
+              hidden
+              class="jd14-fallback">
+
+              <i
+                data-lucide="house"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.property-assistant.title">
+
+                Real Estate Property Assistant
+
+              </span>
+
+            </div>
+
+            <span
+              class="jd14-status"
+              data-status="tested"
+              data-i18n="jd14.property-assistant.status">
+
+              Locally Tested
+
+            </span>
+
+            
+
+            <span
+              class="jd14-image-arrow"
+              aria-hidden="true">
+
+              <i data-lucide="arrow-up-right"></i>
+
+            </span>
+
+          </div>
+
+          <div class="jd14-card-body">
+
+            <div class="jd14-category">
+
+              <i
+                data-lucide="house"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.property-assistant.category">
+
+                n8n Automation
+
+              </span>
+
+            </div>
+
+            <h3
+              id="jd14Title-property-assistant"
+              class="jd14-card-title"
+              data-i18n="jd14.property-assistant.title">
+
+              Real Estate Property Assistant
+
+            </h3>
+
+            <p
+              class="jd14-card-description"
+              data-i18n="jd14.property-assistant.description">
+
+              A property matching workflow that filters sample listings by location, budget and minimum room requirements.
+
+            </p>
+
+            <div class="jd14-tags">
+
+              
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.property-assistant.tag0">
+
+            n8n
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.property-assistant.tag1">
+
+            JavaScript
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.property-assistant.tag2">
+
+            Property Matching
+
+          </span>
+
+        
+
+            </div>
+
+            
+
+            <button
+              type="button"
+              class="jd14-case-button"
+              onclick="openProjectModal('property-assistant')"
+              aria-haspopup="dialog"
+              aria-controls="projectModal"
+              aria-labelledby="jd14Action-property-assistant jd14Title-property-assistant">
+
+              <span
+                id="jd14Action-property-assistant"
+                data-i18n="projects.caseStudy">
+
+                View Case Study
+
+              </span>
+
+              <i
+                data-lucide="arrow-right"
+                aria-hidden="true">
+              </i>
+
+            </button>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    
+
+      <div
+        class="jd14-project"
+        data-project-id="jaberstore"
+        data-project-category="bots"
+        data-featured="false"
+        hidden>
+
+        <article class="jd14-card">
+
+          <div class="jd14-image">
+
             <img
               src="JaberStore.png"
-              onerror="this.onerror=null; this.src='https://placehold.co/800x500/061838/ffffff?text=JaberStore';"
-              alt="JaberStore Telegram Bot Screenshot"
-              class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+              alt="JaberStore"
               loading="lazy"
+              decoding="async"
+              width="800"
+              height="500"
+              onerror="
+                this.style.display='none';
+                this.nextElementSibling.hidden=false;
+              "
             />
-          </div>
 
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span data-i18n="proj2.badge" class="text-xs font-bold text-brand-blue uppercase tracking-wide">Telegram Bot</span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70 whitespace-nowrap shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span data-i18n="proj2.status">Live</span>
+            <div
+              hidden
+              class="jd14-fallback">
+
+              <i
+                data-lucide="bot"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.jaberstore.title">
+
+                JaberStore
+
               </span>
-            </div>
-            <h3 class="font-extrabold text-slate-900 text-lg mb-2">JaberStore</h3>
-            <p data-i18n="proj2.desc" class="text-sm text-slate-600 leading-relaxed">
-              A Telegram bot project currently in operation, demonstrating practical bot development and digital service implementation.
-            </p>
-            <div class="mt-auto pt-4 flex items-center gap-1.5 text-xs font-bold text-brand-blue group-hover:translate-x-0.5 transition-transform">
-              <span data-i18n="projects.viewDetails">View details</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </div>
-          </div>
-        </article>
 
-        <!-- Project 3: Real Estate Lead Intake & Follow-up -->
-        <article
-          role="button"
-          tabindex="0"
-          onclick="openProjectModal('real-estate')"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('real-estate');}"
-          aria-label="View details for Real Estate Lead Intake and Follow-up"
-          class="reveal-item bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-card hover-lift group flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-blue/40"
-        >
-          <div class="aspect-[16/10] w-full overflow-hidden bg-slate-100 relative">
-            <img
-              src="RealEstate.png"
-              onerror="this.onerror=null; this.src='https://placehold.co/800x500/1e293b/ffffff?text=Real+Estate+Automation';"
-              alt="Real Estate Lead Intake Automation Screenshot"
-              class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-              loading="lazy"
-            />
+            </div>
+
+            <span
+              class="jd14-status"
+              data-status="live"
+              data-i18n="jd14.jaberstore.status">
+
+              Live
+
+            </span>
+
+            
+
+            <span
+              class="jd14-image-arrow"
+              aria-hidden="true">
+
+              <i data-lucide="arrow-up-right"></i>
+
+            </span>
+
           </div>
 
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span data-i18n="proj3.badge" class="text-xs font-bold text-brand-blue uppercase tracking-wide">Business Process Automation</span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 whitespace-nowrap shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-                <span data-i18n="proj3.status">Completed · Not Deployed</span>
+          <div class="jd14-card-body">
+
+            <div class="jd14-category">
+
+              <i
+                data-lucide="bot"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.jaberstore.category">
+
+                Telegram Digital Store
+
               </span>
+
             </div>
-            <h3 data-i18n="proj3.title" class="font-extrabold text-slate-900 text-lg mb-2">Real Estate Lead Intake &amp; Follow-up</h3>
-            <p data-i18n="proj3.desc" class="text-sm text-slate-600 leading-relaxed">
-              A software solution designed to streamline customer lead intake and follow-up processes for real estate offices. The project is fully developed but has not yet been deployed.
+
+            <h3
+              id="jd14Title-jaberstore"
+              class="jd14-card-title"
+              data-i18n="jd14.jaberstore.title">
+
+              JaberStore
+
+            </h3>
+
+            <p
+              class="jd14-card-description"
+              data-i18n="jd14.jaberstore.description">
+
+              A Telegram-based digital top-up platform for games and chat applications, featuring an internal USD wallet, multiple funding methods, and structured order management.
+
             </p>
-            <div class="mt-auto pt-4 flex items-center gap-1.5 text-xs font-bold text-brand-blue group-hover:translate-x-0.5 transition-transform">
-              <span data-i18n="projects.viewDetails">View details</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+
+            <div class="jd14-tags">
+
+              
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.jaberstore.tag0">
+
+            Python 3.10+
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.jaberstore.tag1">
+
+            PostgreSQL
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.jaberstore.tag2">
+
+            Telegram
+
+          </span>
+
+        
+
             </div>
+
+            
+
+          <div class="jd141-card-role">
+
+            <i
+              data-lucide="user-round"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="store.role">
+
+              Product Planning &amp; Operations
+
+            </span>
+
           </div>
+
+        
+
+            <button
+              type="button"
+              class="jd14-case-button"
+              onclick="openProjectModal('jaberstore')"
+              aria-haspopup="dialog"
+              aria-controls="projectModal"
+              aria-labelledby="jd14Action-jaberstore jd14Title-jaberstore">
+
+              <span
+                id="jd14Action-jaberstore"
+                data-i18n="projects.caseStudy">
+
+                View Case Study
+
+              </span>
+
+              <i
+                data-lucide="arrow-right"
+                aria-hidden="true">
+              </i>
+
+            </button>
+
+          </div>
+
         </article>
 
       </div>
+
+    
+
+      <div
+        class="jd14-project"
+        data-project-id="jaber-digital"
+        data-project-category="web"
+        data-featured="false"
+        hidden>
+
+        <article class="jd14-card">
+
+          <div class="jd14-image">
+
+            <img
+              src="JaberDigital.png"
+              alt="Jaber Digital"
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="500"
+              onerror="
+                this.style.display='none';
+                this.nextElementSibling.hidden=false;
+              "
+            />
+
+            <div
+              hidden
+              class="jd14-fallback">
+
+              <i
+                data-lucide="globe"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.jaber-digital.title">
+
+                Jaber Digital
+
+              </span>
+
+            </div>
+
+            <span
+              class="jd14-status"
+              data-status="development"
+              data-i18n="jd14.jaber-digital.status">
+
+              In Development
+
+            </span>
+
+            
+
+            <span
+              class="jd14-image-arrow"
+              aria-hidden="true">
+
+              <i data-lucide="arrow-up-right"></i>
+
+            </span>
+
+          </div>
+
+          <div class="jd14-card-body">
+
+            <div class="jd14-category">
+
+              <i
+                data-lucide="globe"
+                aria-hidden="true">
+              </i>
+
+              <span
+                data-i18n="jd14.jaber-digital.category">
+
+                Web Development
+
+              </span>
+
+            </div>
+
+            <h3
+              id="jd14Title-jaber-digital"
+              class="jd14-card-title"
+              data-i18n="jd14.jaber-digital.title">
+
+              Jaber Digital
+
+            </h3>
+
+            <p
+              class="jd14-card-description"
+              data-i18n="jd14.jaber-digital.description">
+
+              A bilingual personal portfolio and digital studio showcasing software projects, web development, and automation services.
+
+            </p>
+
+            <div class="jd14-tags">
+
+              
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.jaber-digital.tag0">
+
+            HTML5
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.jaber-digital.tag1">
+
+            CSS3
+
+          </span>
+
+        
+
+          <span
+            class="jd14-tag"
+            dir="auto"
+            data-i18n="jd14.jaber-digital.tag2">
+
+            JavaScript
+
+          </span>
+
+        
+
+            </div>
+
+            
+
+            <button
+              type="button"
+              class="jd14-case-button"
+              onclick="openProjectModal('jaber-digital')"
+              aria-haspopup="dialog"
+              aria-controls="projectModal"
+              aria-labelledby="jd14Action-jaber-digital jd14Title-jaber-digital">
+
+              <span
+                id="jd14Action-jaber-digital"
+                data-i18n="projects.caseStudy">
+
+                View Case Study
+
+              </span>
+
+              <i
+                data-lucide="arrow-right"
+                aria-hidden="true">
+              </i>
+
+            </button>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    
+
+      </div>
+
+      <div
+        id="jd142ExpandWrap"
+        class="jd142-expand-wrap">
+
+        <button
+          type="button"
+          id="jd142Expand"
+          class="jd142-expand"
+          aria-expanded="false"
+          aria-controls="jd14ProjectGrid">
+
+          <span id="jd142ExpandLabel">
+            View All Projects
+          </span>
+
+          <i
+            data-lucide="chevron-down"
+            aria-hidden="true">
+          </i>
+
+        </button>
+
+      </div>
+
+<div class="jd14-cta">
+
+        <h3 data-i18n="projects.ctaHeading">
+
+          Have a similar project in mind?
+
+        </h3>
+
+        <p data-i18n="projects.ctaText">
+
+          Let's discuss how I can help turn
+          your idea into a working solution.
+
+        </p>
+
+        <button
+          type="button"
+          onclick="openContactModal()"
+          class="jd14-btn jd14-btn-primary"
+          aria-haspopup="dialog"
+          aria-controls="contactModal">
+
+          <span data-i18n="projects.ctaButton">
+
+            Let's Talk
+
+          </span>
+
+          <i
+            data-lucide="arrow-right"
+            aria-hidden="true">
+          </i>
+
+        </button>
+
+      </div>
+
     </div>
+
   </section>
 
-  <!-- ==================== 6. SKILLS & EXPERIENCE SECTION ==================== -->
+
+  <!-- ==================== 6. SKILLS ==================== -->
   <section id="skills" class="py-16 lg:py-20 bg-brand-softBg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -4296,55 +7817,670 @@
   </div>
 
   <!-- ==================== PROJECT DETAILS MODAL ==================== -->
-  <div id="projectModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeProjectModal()">
-    <div class="modal-panel bg-white border border-slate-100 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-      <button type="button" onclick="closeProjectModal()" class="absolute top-5 end-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer z-10" aria-label="Close">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-
-      <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-100 mb-5 border border-slate-200/70">
-        <img id="projectImage" src="JaberDigital.png" alt="Project preview" class="w-full h-full object-cover object-top" />
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span id="projectBadge" class="inline-block text-xs font-bold text-brand-blue bg-blue-50 px-3 py-1 rounded-full uppercase tracking-wide">Category</span>
-        <span id="projectStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-          <span id="projectStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
-          <span id="projectStatusText">Status</span>
-        </span>
-      </div>
-      <h3 id="projectTitle" class="text-2xl font-extrabold text-slate-900 mb-3">Project Title</h3>
-      <p id="projectDesc" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
-
-      <div class="mb-5">
-        <h4 data-i18n="modal.highlights" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Key Highlights</h4>
-        <ul id="projectFeatures" class="space-y-1.5 text-sm text-slate-700"></ul>
-      </div>
-
-      <div class="mb-6">
-        <h4 data-i18n="modal.focus" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Focus &amp; Capabilities</h4>
-        <div id="projectTools" class="flex flex-wrap gap-2"></div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100">
-        <button id="projectPreviewBtn" type="button" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition cursor-pointer">
-          <span data-i18n="modal.previewSection">View Screenshot</span>
-          <i data-lucide="external-link" class="w-4 h-4"></i>
-        </button>
-        <button id="projectInquiryBtn" type="button" class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-blueDark text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-glowBlue transition cursor-pointer">
-          <span data-i18n="modal.discuss">Discuss a Similar Project</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </button>
-        <button type="button" onclick="closeProjectModal()" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-5 py-2.5 rounded-full transition cursor-pointer">
-          <span data-i18n="modal.close">Close</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== SERVICE DETAILS MODAL ==================== -->
   
 
+  <div
+    id="projectModal"
+    class="modal-backdrop fixed inset-0
+           z-50 bg-slate-950/60 backdrop-blur-sm
+           flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="projectTitle"
+    aria-describedby="projectDesc"
+    onclick="if(event.target === this) closeProjectModal()">
+
+    <div
+      id="jd14ModalPanel"
+      class="modal-panel jd14-modal"
+      data-project-category="web">
+
+      <div class="jd14-modal-header">
+
+        <div class="jd14-category">
+
+          <span id="jd14ModalIcon"></span>
+
+          <span id="projectBadge">
+            Project
+          </span>
+
+        </div>
+
+        <button
+          type="button"
+          class="jd14-modal-close"
+          onclick="closeProjectModal()"
+          aria-label="Close">
+
+          <i
+            data-lucide="x"
+            aria-hidden="true">
+          </i>
+
+        </button>
+
+      </div>
+
+      <div class="jd14-modal-body">
+
+        <!-- Project image -->
+
+        <div class="jd14-modal-image">
+
+          <img
+            id="projectImage"
+            alt="Project screenshot"
+            width="800"
+            height="500"
+            hidden
+          />
+
+          <div
+            id="jd14ImageFallback"
+            class="jd14-fallback"
+            hidden>
+
+            <i
+              data-lucide="image"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="case.imageError">
+
+              Preview unavailable
+
+            </span>
+
+          </div>
+
+          <button
+            id="jd14Enlarge"
+            type="button"
+            class="jd14-enlarge"
+            aria-label="View screenshot"
+            disabled>
+
+            <i
+              data-lucide="maximize-2"
+              aria-hidden="true">
+            </i>
+
+          </button>
+
+        </div>
+
+        
+
+        <p
+          id="jd142IllustrationNote"
+          class="jd142-illustration-note"
+          data-i18n="jd142.demo"
+          hidden>
+
+          Illustrative project overview
+
+        </p>
+
+    
+<div class="jd14-modal-meta">
+
+          <span
+            id="jd14Status"
+            class="jd14-status"
+            data-status="completed">
+
+            Completed
+
+          </span>
+
+        </div>
+
+        <h3
+          id="projectTitle"
+          class="jd14-modal-title">
+
+          Project Title
+
+        </h3>
+
+        <!-- Overview -->
+
+        <h4 class="jd14-section-title">
+
+          <i
+            data-lucide="file-text"
+            aria-hidden="true">
+          </i>
+
+          <span data-i18n="case.overview">
+
+            Project Overview
+
+          </span>
+
+        </h4>
+
+        <p
+          id="projectDesc"
+          class="jd14-text">
+        </p>
+
+        
+
+        <!-- JaberStore contribution -->
+
+        <div
+          id="jd141Role"
+          class="jd141-role"
+          hidden>
+
+          <div class="jd141-role-label">
+
+            <i
+              data-lucide="user-round"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="store.roleHeading">
+
+              My Role &amp; Contribution
+
+            </span>
+
+          </div>
+
+          <h4 id="jd141RoleTitle"></h4>
+
+          <p id="jd141RoleDescription"></p>
+
+          <ul
+            id="jd141Contributions"
+            class="jd141-list">
+          </ul>
+
+          <p
+            id="jd141RoleNote"
+            class="jd141-role-note">
+          </p>
+
+        </div>
+
+
+<!-- Challenge & Solution -->
+
+        <div class="jd14-comparison">
+
+          <div class="jd14-comparison-card jd14-challenge">
+
+            <h4>
+
+              <i
+                data-lucide="circle-alert"
+                aria-hidden="true">
+              </i>
+
+              <span data-i18n="case.challenge">
+
+                The Challenge
+
+              </span>
+
+            </h4>
+
+            <p id="jd14Challenge"></p>
+
+          </div>
+
+          <div class="jd14-comparison-card jd14-solution">
+
+            <h4>
+
+              <i
+                data-lucide="lightbulb"
+                aria-hidden="true">
+              </i>
+
+              <span data-i18n="case.solution">
+
+                The Solution
+
+              </span>
+
+            </h4>
+
+            <p id="jd14Solution"></p>
+
+          </div>
+
+        </div>
+
+        <!-- Workflow -->
+
+        <h4 class="jd14-section-title">
+
+          <i
+            data-lucide="workflow"
+            aria-hidden="true">
+          </i>
+
+          <span data-i18n="case.workflow">
+
+            How It Works
+
+          </span>
+
+        </h4>
+
+        <div
+          id="jd14Workflow"
+          class="jd14-workflow">
+        </div>
+
+        <p
+          class="jd14-workflow-note"
+          data-i18n="case.workflowNote">
+
+          Simplified project workflow
+
+        </p>
+
+        
+
+        <!-- JaberStore detailed case study -->
+
+        <div id="jd141Details" hidden>
+
+          <!-- Supported services -->
+
+          <h4 class="jd14-section-title">
+
+            <i
+              data-lucide="store"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="store.supported">
+
+              Supported Services
+
+            </span>
+
+          </h4>
+
+          <div class="jd141-support-grid">
+
+            <div class="jd141-panel">
+
+              <h5 class="jd141-panel-heading">
+
+                <i
+                  data-lucide="gamepad-2"
+                  aria-hidden="true">
+                </i>
+
+                <span data-i18n="store.games">
+
+                  Game Top-Ups
+
+                </span>
+
+              </h5>
+
+              <ul
+                id="jd141Games"
+                class="jd141-list">
+              </ul>
+
+            </div>
+
+            <div class="jd141-panel">
+
+              <h5 class="jd141-panel-heading">
+
+                <i
+                  data-lucide="messages-square"
+                  aria-hidden="true">
+                </i>
+
+                <span data-i18n="store.apps">
+
+                  Chat App Top-Ups
+
+                </span>
+
+              </h5>
+
+              <ul
+                id="jd141Apps"
+                class="jd141-list">
+              </ul>
+
+            </div>
+
+          </div>
+
+          <!-- Wallet -->
+
+          <h4 class="jd14-section-title">
+
+            <i
+              data-lucide="wallet"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="store.wallet">
+
+              Wallet &amp; Funding Methods
+
+            </span>
+
+          </h4>
+
+          <div class="jd141-panel">
+
+            <h5 class="jd141-panel-heading">
+
+              <i
+                data-lucide="credit-card"
+                aria-hidden="true">
+              </i>
+
+              <span data-i18n="store.walletTitle">
+
+                Internal USD Wallet
+
+              </span>
+
+            </h5>
+
+            <div
+              id="jd141Methods"
+              class="jd141-methods">
+            </div>
+
+            <div class="jd141-note">
+
+              <i
+                data-lucide="info"
+                aria-hidden="true">
+              </i>
+
+              <span data-i18n="store.walletNote">
+
+                Funding requests require manual
+                verification of payment proof.
+
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- Wallet funding workflow -->
+
+          <h4 class="jd14-section-title">
+
+            <i
+              data-lucide="workflow"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="store.fundingFlow">
+
+              Wallet Funding Workflow
+
+            </span>
+
+          </h4>
+
+          <div
+            id="jd141FundingFlow"
+            class="jd141-funding-flow">
+          </div>
+
+          <!-- Order lifecycle -->
+
+          <h4 class="jd14-section-title">
+
+            <i
+              data-lucide="git-branch"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="store.orderFlow">
+
+              Order Lifecycle
+
+            </span>
+
+          </h4>
+
+          <div
+            id="jd141OrderFlow"
+            class="jd141-order-flow">
+          </div>
+
+          <!-- Administration -->
+
+          <h4 class="jd14-section-title">
+
+            <i
+              data-lucide="settings-2"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="store.admin">
+
+              Administration
+
+            </span>
+
+          </h4>
+
+          <div class="jd141-panel">
+
+            <p
+              class="jd14-text"
+              data-i18n="store.adminNote">
+
+              Administrative operations are handled
+              through Telegram commands.
+
+            </p>
+
+            <ul
+              id="jd141AdminFeatures"
+              class="jd141-list">
+            </ul>
+
+          </div>
+
+        </div>
+
+
+
+
+        <div
+          id="jd142Details"
+          hidden>
+
+          <div
+            id="jd142RoleBox"
+            class="jd142-info-box jd142-role-box">
+
+            <h4>
+
+              <i
+                data-lucide="user-round"
+                aria-hidden="true">
+              </i>
+
+              <span data-i18n="jd142.role">
+                My Role &amp; Contribution
+              </span>
+
+            </h4>
+
+            <p id="jd142RoleText"></p>
+
+          </div>
+
+          <div class="jd142-info-box">
+
+            <h4>
+
+              <i
+                data-lucide="flask-conical"
+                aria-hidden="true">
+              </i>
+
+              <span data-i18n="jd142.example">
+                Example Scenario
+              </span>
+
+            </h4>
+
+            <p id="jd142ExampleText"></p>
+
+          </div>
+
+          <div class="jd142-info-box">
+
+            <h4>
+
+              <i
+                data-lucide="info"
+                aria-hidden="true">
+              </i>
+
+              <span data-i18n="jd142.limitations">
+                Scope &amp; Limitations
+              </span>
+
+            </h4>
+
+            <p id="jd142LimitationsText"></p>
+
+          </div>
+
+        </div>
+
+
+<!-- Features -->
+
+        <h4 class="jd14-section-title">
+
+          <i
+            data-lucide="list-checks"
+            aria-hidden="true">
+          </i>
+
+          <span data-i18n="case.features">
+
+            Key Features
+
+          </span>
+
+        </h4>
+
+        <ul
+          id="projectFeatures"
+          class="jd14-features">
+        </ul>
+
+        <!-- Technologies -->
+
+        <h4 class="jd14-section-title">
+
+          <i
+            data-lucide="layers"
+            aria-hidden="true">
+          </i>
+
+          <span data-i18n="case.tools">
+
+            Technologies &amp; Focus
+
+          </span>
+
+        </h4>
+
+        <div
+          id="projectTools"
+          class="jd14-tags">
+        </div>
+
+        <!-- Status -->
+
+        <div class="jd14-status-panel">
+
+          <h4 data-i18n="case.status">
+
+            Project Status
+
+          </h4>
+
+          <p id="jd14StatusDetails"></p>
+
+        </div>
+
+        <!-- Actions -->
+
+        <div class="jd14-modal-actions">
+
+          <button
+            id="projectPreviewBtn"
+            type="button"
+            class="jd14-btn jd14-btn-secondary"
+            disabled>
+
+            <i
+              data-lucide="image"
+              aria-hidden="true">
+            </i>
+
+            <span data-i18n="case.preview">
+
+              View Screenshot
+
+            </span>
+
+          </button>
+
+          <button
+            id="projectInquiryBtn"
+            type="button"
+            class="jd14-btn jd14-btn-primary">
+
+            <span data-i18n="case.discuss">
+
+              Discuss a Similar Project
+
+            </span>
+
+            <i
+              data-lucide="arrow-right"
+              aria-hidden="true">
+            </i>
+
+          </button>
+
+          <div
+            id="jd14ExternalLinks"
+            class="jd14-external-links">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==================== SERVICE DETAILS MODAL ==================== -->
   <div
     id="serviceModal"
     class="modal-backdrop fixed inset-0
@@ -4726,58 +8862,6 @@
     };
 
     
-    const AR_PROJECTS = {
-      'jaber-digital': {
-        title: 'Jaber Digital',
-        badge: 'هوية شخصية واستوديو رقمي',
-        status: 'قيد التطوير',
-        desc: TRANSLATIONS.ar['proj1.desc'],
-        features: [
-          'عرض خدمات تطوير الويب والأتمتة والمنتجات الرقمية',
-          'تصميم متجاوب مع نوافذ تفاعلية للمشاريع والتواصل'
-        ],
-        tags: [
-          'تطوير الويب',
-          'الأتمتة',
-          'منتجات رقمية',
-          'واجهات متجاوبة'
-        ]
-      },
-
-      'jaberstore': {
-        title: 'JaberStore',
-        badge: 'بوت تيليغرام',
-        status: 'قيد التشغيل',
-        desc: TRANSLATIONS.ar['proj2.desc'],
-        features: [
-          'بوت تيليغرام يعمل فعلياً',
-          'تنظيم تقديم الخدمات الرقمية'
-        ],
-        tags: [
-          'تيليغرام',
-          'الخدمات الرقمية',
-          'أتمتة العمليات'
-        ]
-      },
-
-      'real-estate': {
-        title: TRANSLATIONS.ar['proj3.title'],
-        badge: TRANSLATIONS.ar['proj3.badge'],
-        status: TRANSLATIONS.ar['proj3.status'],
-        desc: TRANSLATIONS.ar['proj3.desc'],
-        features: [
-          'أتمتة استقبال العملاء المحتملين ومتابعتهم',
-          'اكتمال التطوير بانتظار النشر'
-        ],
-        tags: [
-          'إدارة العملاء',
-          'أتمتة المتابعة',
-          'العمليات التجارية',
-          'الحلول البرمجية'
-        ]
-      }
-    };
-
     
     function updateLocalizedUI(lang) {
       const ar = lang === 'ar';
@@ -5082,6 +9166,356 @@
 });
 
 
+
+    // Jaber Digital V1.4 translations
+
+    Object.assign(TRANSLATIONS.en, {
+  "projects.label": "— My Projects",
+  "projects.heading": "Selected <span class=\"jd14-accent\">Projects<\/span>",
+  "projects.intro": "A selection of my work in web development, automation, and practical software solutions.",
+  "projects.filterAll": "All Projects",
+  "projects.filterWeb": "Web Development",
+  "projects.filterAutomation": "Automation",
+  "projects.filterBots": "Bots",
+  "projects.caseStudy": "View Case Study",
+  "projects.ctaHeading": "Have a similar project in mind?",
+  "projects.ctaText": "Let's discuss how I can help turn your idea into a working solution.",
+  "projects.ctaButton": "Let's Talk",
+  "case.overview": "Project Overview",
+  "case.challenge": "The Challenge",
+  "case.solution": "The Solution",
+  "case.workflow": "How It Works",
+  "case.workflowNote": "Simplified project workflow",
+  "case.features": "Key Features",
+  "case.tools": "Technologies & Focus",
+  "case.status": "Project Status",
+  "case.preview": "View Screenshot",
+  "case.discuss": "Discuss a Similar Project",
+  "case.live": "Live Demo",
+  "case.github": "Source Code",
+  "case.video": "Watch Demo",
+  "case.imageError": "Preview unavailable",
+  "jd14.real-estate.title": "Real Estate Lead Intake & Follow-up",
+  "jd14.real-estate.category": "Business Automation",
+  "jd14.real-estate.status": "Development Completed",
+  "jd14.real-estate.description": "A software solution designed to organize real estate inquiries and simplify customer follow-up processes.",
+  "jd14.real-estate.tag0": "Lead Intake",
+  "jd14.real-estate.tag1": "Automation",
+  "jd14.real-estate.tag2": "Follow-up",
+  "jd14.jaberstore.title": "JaberStore",
+  "jd14.jaberstore.category": "Telegram Bot",
+  "jd14.jaberstore.status": "Live",
+  "jd14.jaberstore.description": "An operational Telegram bot demonstrating practical bot development and digital service delivery.",
+  "jd14.jaberstore.tag0": "Telegram",
+  "jd14.jaberstore.tag1": "Bot Development",
+  "jd14.jaberstore.tag2": "Digital Services",
+  "jd14.jaber-digital.title": "Jaber Digital",
+  "jd14.jaber-digital.category": "Web Development",
+  "jd14.jaber-digital.status": "In Development",
+  "jd14.jaber-digital.description": "A bilingual personal portfolio and digital studio showcasing software projects, web development, and automation services.",
+  "jd14.jaber-digital.tag0": "HTML5",
+  "jd14.jaber-digital.tag1": "CSS3",
+  "jd14.jaber-digital.tag2": "JavaScript",
+  "jd14.jaber-digital.tag3": "Tailwind CSS",
+  "jd14.jaber-digital.tag4": "Netlify Forms"
+});
+
+    Object.assign(TRANSLATIONS.ar, {
+  "projects.label": "— مشاريعي",
+  "projects.heading": "مشاريع <span class=\"jd14-accent\">مختارة<\/span>",
+  "projects.intro": "مجموعة من أعمالي في تطوير الويب وأتمتة الأعمال والحلول البرمجية العملية.",
+  "projects.filterAll": "جميع المشاريع",
+  "projects.filterWeb": "تطوير الويب",
+  "projects.filterAutomation": "الأتمتة",
+  "projects.filterBots": "البوتات",
+  "projects.caseStudy": "عرض دراسة الحالة",
+  "projects.ctaHeading": "لديك فكرة مشروع مشابه؟",
+  "projects.ctaText": "لنتحدث عن كيفية تحويل فكرتك إلى حل عملي قابل للاستخدام.",
+  "projects.ctaButton": "لنتحدث",
+  "case.overview": "نظرة عامة",
+  "case.challenge": "التحدي",
+  "case.solution": "الحل",
+  "case.workflow": "آلية العمل",
+  "case.workflowNote": "مخطط مبسط لفكرة المشروع",
+  "case.features": "الميزات الرئيسية",
+  "case.tools": "التقنيات ومجالات التركيز",
+  "case.status": "حالة المشروع",
+  "case.preview": "معاينة الصورة",
+  "case.discuss": "ناقش مشروعاً مشابهاً",
+  "case.live": "تجربة المشروع",
+  "case.github": "الكود المصدري",
+  "case.video": "مشاهدة العرض",
+  "case.imageError": "المعاينة غير متاحة",
+  "jd14.real-estate.title": "نظام استقبال ومتابعة عملاء العقارات",
+  "jd14.real-estate.category": "أتمتة الأعمال",
+  "jd14.real-estate.status": "مكتمل برمجياً",
+  "jd14.real-estate.description": "حل برمجي لتنظيم استفسارات العملاء وتبسيط عمليات المتابعة لدى المكاتب العقارية.",
+  "jd14.real-estate.tag0": "إدارة العملاء",
+  "jd14.real-estate.tag1": "الأتمتة",
+  "jd14.real-estate.tag2": "المتابعة",
+  "jd14.jaberstore.title": "JaberStore",
+  "jd14.jaberstore.category": "بوت تيليغرام",
+  "jd14.jaberstore.status": "قيد التشغيل",
+  "jd14.jaberstore.description": "بوت تيليغرام يعمل فعلياً ويقدم نموذجاً عملياً لتطوير البوتات وتقديم الخدمات الرقمية.",
+  "jd14.jaberstore.tag0": "Telegram",
+  "jd14.jaberstore.tag1": "تطوير البوتات",
+  "jd14.jaberstore.tag2": "خدمات رقمية",
+  "jd14.jaber-digital.title": "Jaber Digital",
+  "jd14.jaber-digital.category": "تطوير الويب",
+  "jd14.jaber-digital.status": "قيد التطوير",
+  "jd14.jaber-digital.description": "معرض أعمال واستوديو رقمي ثنائي اللغة يعرض المشاريع البرمجية وخدمات تطوير الويب والأتمتة.",
+  "jd14.jaber-digital.tag0": "HTML5",
+  "jd14.jaber-digital.tag1": "CSS3",
+  "jd14.jaber-digital.tag2": "JavaScript",
+  "jd14.jaber-digital.tag3": "Tailwind CSS",
+  "jd14.jaber-digital.tag4": "Netlify Forms"
+});
+
+
+
+    // JaberStore V1.4.1 translations
+
+    Object.assign(TRANSLATIONS.en, {
+  "store.roleHeading": "My Role & Contribution",
+  "store.supported": "Supported Services",
+  "store.games": "Game Top-Ups",
+  "store.apps": "Chat App Top-Ups",
+  "store.wallet": "Wallet & Funding Methods",
+  "store.walletTitle": "Internal USD Wallet",
+  "store.walletNote": "Funding requests require manual verification of payment proof before the wallet is credited.",
+  "store.fundingFlow": "Wallet Funding Workflow",
+  "store.orderFlow": "Order Lifecycle",
+  "store.admin": "Administration",
+  "store.adminNote": "Administrative operations are handled through Telegram commands rather than a separate web dashboard.",
+  "store.tech": "Project Technology Stack",
+  "store.openBot": "Open Telegram Bot",
+  "store.draft": "Draft",
+  "store.processing": "Processing",
+  "store.submitted": "Submitted",
+  "store.completed": "Completed",
+  "store.refunded": "Refunded",
+  "store.role": "Product Planning & Operations",
+  "jd14.jaberstore.title": "JaberStore",
+  "jd14.jaberstore.category": "Telegram Digital Store",
+  "jd14.jaberstore.status": "Live",
+  "jd14.jaberstore.description": "A Telegram-based digital top-up platform for games and chat applications, featuring an internal USD wallet, multiple funding methods, and structured order management.",
+  "jd14.jaberstore.tag0": "Python 3.10+",
+  "jd14.jaberstore.tag1": "PostgreSQL",
+  "jd14.jaberstore.tag2": "Telegram",
+  "jd14.jaberstore.tag3": "asyncpg"
+});
+
+    Object.assign(TRANSLATIONS.ar, {
+  "store.roleHeading": "دوري ومساهمتي",
+  "store.supported": "الخدمات المدعومة",
+  "store.games": "شحن الألعاب",
+  "store.apps": "شحن تطبيقات الدردشة",
+  "store.wallet": "المحفظة ووسائل تعبئة الرصيد",
+  "store.walletTitle": "محفظة داخلية بالدولار",
+  "store.walletNote": "تخضع طلبات تعبئة المحفظة للتحقق اليدوي من إثبات الدفع قبل إضافة الرصيد.",
+  "store.fundingFlow": "مراحل تعبئة المحفظة",
+  "store.orderFlow": "دورة حياة الطلب",
+  "store.admin": "إدارة النظام",
+  "store.adminNote": "تتم العمليات الإدارية من خلال أوامر تيليغرام دون الحاجة إلى لوحة تحكم ويب مستقلة.",
+  "store.tech": "التقنيات المستخدمة في المشروع",
+  "store.openBot": "فتح بوت تيليغرام",
+  "store.draft": "مسودة",
+  "store.processing": "قيد المعالجة",
+  "store.submitted": "تم الإرسال",
+  "store.completed": "مكتمل",
+  "store.refunded": "مسترد",
+  "store.role": "تخطيط المنتج وإدارة العمليات",
+  "jd14.jaberstore.title": "JaberStore",
+  "jd14.jaberstore.category": "متجر رقمي عبر تيليغرام",
+  "jd14.jaberstore.status": "قيد التشغيل",
+  "jd14.jaberstore.description": "منصة شحن رقمي عبر تيليغرام للألعاب وتطبيقات الدردشة، تتضمن محفظة داخلية بالدولار ووسائل متعددة لتعبئة الرصيد ونظاماً منظماً لإدارة الطلبات.",
+  "jd14.jaberstore.tag0": "Python 3.10+",
+  "jd14.jaberstore.tag1": "PostgreSQL",
+  "jd14.jaberstore.tag2": "Telegram",
+  "jd14.jaberstore.tag3": "asyncpg"
+});
+
+
+
+    // V1.4.2 project translations
+    Object.assign(TRANSLATIONS.en, {
+  "projects.heading": "Selected <span class=\"jd14-accent\">Projects<\/span>",
+  "projects.intro": "Explore my work in business websites, workflow automation and digital products.",
+  "projects.filterAll": "All Projects",
+  "projects.filterWeb": "Websites",
+  "projects.filterAutomation": "Automation",
+  "projects.filterBots": "Telegram Bots",
+  "jd142.featured": "Featured",
+  "jd142.expand": "View All Projects",
+  "jd142.collapse": "Show Less",
+  "jd142.role": "My Role & Contribution",
+  "jd142.example": "Example Scenario",
+  "jd142.limitations": "Scope & Limitations",
+  "jd142.demo": "Illustrative project overview",
+  "jd14.rawasi.title": "Rawasi Construction",
+  "jd14.rawasi.category": "Corporate Website",
+  "jd14.rawasi.status": "Concept · Unpublished",
+  "jd14.rawasi.description": "A bilingual corporate website concept for the Saudi construction sector, featuring services, project galleries and quote requests.",
+  "jd14.rawasi.tag0": "HTML5",
+  "jd14.rawasi.tag1": "CSS3",
+  "jd14.rawasi.tag2": "JavaScript",
+  "jd14.rawasi.tag3": "Hash Routing",
+  "jd14.rawasi.tag4": "LocalStorage",
+  "jd14.rawasi.tag5": "WhatsApp",
+  "jd14.rawasi.tag6": "Google Maps",
+  "jd14.lead-management.title": "Lead Management & Scoring",
+  "jd14.lead-management.category": "n8n Automation",
+  "jd14.lead-management.status": "Locally Tested",
+  "jd14.lead-management.description": "A rule-based workflow that scores incoming leads, classifies their priority and suggests follow-up timing.",
+  "jd14.lead-management.tag0": "n8n",
+  "jd14.lead-management.tag1": "JavaScript",
+  "jd14.lead-management.tag2": "Lead Scoring",
+  "jd14.lead-management.tag3": "Webhooks",
+  "jd14.lead-management.tag4": "JSON",
+  "jd14.document-assistant.title": "Company Document Assistant",
+  "jd14.document-assistant.category": "n8n Automation",
+  "jd14.document-assistant.status": "Locally Tested",
+  "jd14.document-assistant.description": "An Arabic keyword-based knowledge retrieval workflow that searches sample company policies and returns matching sources.",
+  "jd14.document-assistant.tag0": "n8n",
+  "jd14.document-assistant.tag1": "JavaScript",
+  "jd14.document-assistant.tag2": "Knowledge Retrieval",
+  "jd14.document-assistant.tag3": "Arabic Text Processing",
+  "jd14.document-assistant.tag4": "JSON",
+  "jd14.customer-support.title": "Customer Support Assistant",
+  "jd14.customer-support.category": "n8n Automation",
+  "jd14.customer-support.status": "Locally Tested",
+  "jd14.customer-support.description": "A support workflow that classifies common customer inquiries and flags requests requiring human review.",
+  "jd14.customer-support.tag0": "n8n",
+  "jd14.customer-support.tag1": "JavaScript",
+  "jd14.customer-support.tag2": "Rule-Based Support",
+  "jd14.customer-support.tag3": "Webhooks",
+  "jd14.customer-support.tag4": "JSON",
+  "jd14.appointment-booking.title": "Appointment Booking System",
+  "jd14.appointment-booking.category": "n8n Automation",
+  "jd14.appointment-booking.status": "Locally Tested",
+  "jd14.appointment-booking.description": "A scheduling prototype that validates appointment requests and checks booking rules and time availability.",
+  "jd14.appointment-booking.tag0": "n8n",
+  "jd14.appointment-booking.tag1": "JavaScript",
+  "jd14.appointment-booking.tag2": "Scheduling",
+  "jd14.appointment-booking.tag3": "Webhooks",
+  "jd14.appointment-booking.tag4": "JSON",
+  "jd14.property-assistant.title": "Real Estate Property Assistant",
+  "jd14.property-assistant.category": "n8n Automation",
+  "jd14.property-assistant.status": "Locally Tested",
+  "jd14.property-assistant.description": "A property matching workflow that filters sample listings by location, budget and minimum room requirements.",
+  "jd14.property-assistant.tag0": "n8n",
+  "jd14.property-assistant.tag1": "JavaScript",
+  "jd14.property-assistant.tag2": "Property Matching",
+  "jd14.property-assistant.tag3": "Data Filtering",
+  "jd14.property-assistant.tag4": "JSON",
+  "jd14.jaberstore.title": "JaberStore",
+  "jd14.jaberstore.category": "Telegram Digital Store",
+  "jd14.jaberstore.status": "Live",
+  "jd14.jaberstore.description": "A Telegram-based digital top-up platform for games and chat applications, featuring an internal USD wallet, multiple funding methods, and structured order management.",
+  "jd14.jaberstore.tag0": "Python 3.10+",
+  "jd14.jaberstore.tag1": "PostgreSQL",
+  "jd14.jaberstore.tag2": "Telegram",
+  "jd14.jaberstore.tag3": "asyncpg",
+  "jd14.jaber-digital.title": "Jaber Digital",
+  "jd14.jaber-digital.category": "Web Development",
+  "jd14.jaber-digital.status": "In Development",
+  "jd14.jaber-digital.description": "A bilingual personal portfolio and digital studio showcasing software projects, web development, and automation services.",
+  "jd14.jaber-digital.tag0": "HTML5",
+  "jd14.jaber-digital.tag1": "CSS3",
+  "jd14.jaber-digital.tag2": "JavaScript",
+  "jd14.jaber-digital.tag3": "Tailwind CSS",
+  "jd14.jaber-digital.tag4": "Netlify Forms"
+});
+
+    Object.assign(TRANSLATIONS.ar, {
+  "projects.heading": "مشاريع <span class=\"jd14-accent\">مختارة<\/span>",
+  "projects.intro": "استكشف أعمالي في مواقع الشركات وأتمتة العمليات والمنتجات الرقمية.",
+  "projects.filterAll": "جميع المشاريع",
+  "projects.filterWeb": "المواقع",
+  "projects.filterAutomation": "الأتمتة",
+  "projects.filterBots": "بوتات تيليغرام",
+  "jd142.featured": "مشروع مختار",
+  "jd142.expand": "عرض جميع المشاريع",
+  "jd142.collapse": "عرض أقل",
+  "jd142.role": "دوري ومساهمتي",
+  "jd142.example": "مثال تطبيقي",
+  "jd142.limitations": "نطاق المشروع وحدوده",
+  "jd142.demo": "غلاف توضيحي للمشروع",
+  "jd14.rawasi.title": "رواسي الإعمار للمقاولات",
+  "jd14.rawasi.category": "موقع شركات",
+  "jd14.rawasi.status": "نموذج غير منشور",
+  "jd14.rawasi.description": "نموذج موقع مؤسسي ثنائي اللغة لقطاع المقاولات السعودي، يعرض الخدمات والمشاريع ويدعم طلب عروض الأسعار.",
+  "jd14.rawasi.tag0": "HTML5",
+  "jd14.rawasi.tag1": "CSS3",
+  "jd14.rawasi.tag2": "JavaScript",
+  "jd14.rawasi.tag3": "Hash Routing",
+  "jd14.rawasi.tag4": "LocalStorage",
+  "jd14.rawasi.tag5": "WhatsApp",
+  "jd14.rawasi.tag6": "Google Maps",
+  "jd14.lead-management.title": "نظام إدارة وتقييم العملاء المحتملين",
+  "jd14.lead-management.category": "أتمتة باستخدام n8n",
+  "jd14.lead-management.status": "مختبر محلياً",
+  "jd14.lead-management.description": "سير عمل يقيّم العملاء المحتملين وفق قواعد محددة ويصنف أولوياتهم ويقترح أوقات المتابعة.",
+  "jd14.lead-management.tag0": "n8n",
+  "jd14.lead-management.tag1": "JavaScript",
+  "jd14.lead-management.tag2": "Lead Scoring",
+  "jd14.lead-management.tag3": "Webhooks",
+  "jd14.lead-management.tag4": "JSON",
+  "jd14.document-assistant.title": "مساعد مستندات الشركة",
+  "jd14.document-assistant.category": "أتمتة باستخدام n8n",
+  "jd14.document-assistant.status": "مختبر محلياً",
+  "jd14.document-assistant.description": "سير عمل لاسترجاع المعلومات من سياسات شركة تجريبية باستخدام الكلمات المفتاحية العربية وإرجاع المصادر المطابقة.",
+  "jd14.document-assistant.tag0": "n8n",
+  "jd14.document-assistant.tag1": "JavaScript",
+  "jd14.document-assistant.tag2": "Knowledge Retrieval",
+  "jd14.document-assistant.tag3": "Arabic Text Processing",
+  "jd14.document-assistant.tag4": "JSON",
+  "jd14.customer-support.title": "مساعد خدمة العملاء",
+  "jd14.customer-support.category": "أتمتة باستخدام n8n",
+  "jd14.customer-support.status": "مختبر محلياً",
+  "jd14.customer-support.description": "سير عمل يصنف استفسارات العملاء الشائعة ويحدد الحالات التي تتطلب مراجعة بشرية.",
+  "jd14.customer-support.tag0": "n8n",
+  "jd14.customer-support.tag1": "JavaScript",
+  "jd14.customer-support.tag2": "Rule-Based Support",
+  "jd14.customer-support.tag3": "Webhooks",
+  "jd14.customer-support.tag4": "JSON",
+  "jd14.appointment-booking.title": "نظام حجز المواعيد",
+  "jd14.appointment-booking.category": "أتمتة باستخدام n8n",
+  "jd14.appointment-booking.status": "مختبر محلياً",
+  "jd14.appointment-booking.description": "نموذج حجز مواعيد يتحقق من صحة الطلبات وقواعد الحجز والأوقات المتاحة.",
+  "jd14.appointment-booking.tag0": "n8n",
+  "jd14.appointment-booking.tag1": "JavaScript",
+  "jd14.appointment-booking.tag2": "Scheduling",
+  "jd14.appointment-booking.tag3": "Webhooks",
+  "jd14.appointment-booking.tag4": "JSON",
+  "jd14.property-assistant.title": "مساعد البحث عن العقارات",
+  "jd14.property-assistant.category": "أتمتة باستخدام n8n",
+  "jd14.property-assistant.status": "مختبر محلياً",
+  "jd14.property-assistant.description": "سير عمل يبحث ضمن عقارات تجريبية باستخدام الموقع والميزانية والحد الأدنى لعدد الغرف.",
+  "jd14.property-assistant.tag0": "n8n",
+  "jd14.property-assistant.tag1": "JavaScript",
+  "jd14.property-assistant.tag2": "Property Matching",
+  "jd14.property-assistant.tag3": "Data Filtering",
+  "jd14.property-assistant.tag4": "JSON",
+  "jd14.jaberstore.title": "JaberStore",
+  "jd14.jaberstore.category": "متجر رقمي عبر تيليغرام",
+  "jd14.jaberstore.status": "قيد التشغيل",
+  "jd14.jaberstore.description": "منصة شحن رقمي عبر تيليغرام للألعاب وتطبيقات الدردشة، تتضمن محفظة داخلية بالدولار ووسائل متعددة لتعبئة الرصيد ونظاماً منظماً لإدارة الطلبات.",
+  "jd14.jaberstore.tag0": "Python 3.10+",
+  "jd14.jaberstore.tag1": "PostgreSQL",
+  "jd14.jaberstore.tag2": "Telegram",
+  "jd14.jaberstore.tag3": "asyncpg",
+  "jd14.jaber-digital.title": "Jaber Digital",
+  "jd14.jaber-digital.category": "تطوير الويب",
+  "jd14.jaber-digital.status": "قيد التطوير",
+  "jd14.jaber-digital.description": "معرض أعمال واستوديو رقمي ثنائي اللغة يعرض المشاريع البرمجية وخدمات تطوير الويب والأتمتة.",
+  "jd14.jaber-digital.tag0": "HTML5",
+  "jd14.jaber-digital.tag1": "CSS3",
+  "jd14.jaber-digital.tag2": "JavaScript",
+  "jd14.jaber-digital.tag3": "Tailwind CSS",
+  "jd14.jaber-digital.tag4": "Netlify Forms"
+});
+
 function applyLanguage(lang) {
 
       // V1.2 Hero social links localization
@@ -5331,140 +9765,1779 @@ function applyLanguage(lang) {
       });
     });
 
-    // Projects Data & Modal
-    const PROJECTS_DATA = {
-      'jaber-digital': {
-        image: 'JaberDigital.png',
-        badge: 'Personal Brand & Digital Studio',
-        status: 'In Development',
-        statusClass: 'bg-amber-50 text-amber-700 border-amber-200/70',
-        dotClass: 'bg-amber-500',
-        title: 'Jaber Digital',
-        desc: 'My personal digital studio and portfolio, bringing together web development, AI automation, and digital products in one professional platform.',
-        features: ['Unified showcase for web, AI automation, and digital products', 'Responsive layout with interactive project & contact modals'],
-        tags: ['Web Development', 'AI Automation', 'Digital Products', 'Responsive UI']
-      },
-      'jaberstore': {
-        image: 'JaberStore.png',
-        badge: 'Telegram Bot',
-        status: 'Live',
-        statusClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/70',
-        dotClass: 'bg-emerald-500',
-        title: 'JaberStore',
-        desc: 'A Telegram bot project currently in operation, demonstrating practical bot development and digital service implementation.',
-        features: ['Active Telegram bot workflows', 'Structured digital service delivery'],
-        tags: ['Telegram Bot', 'Digital Services', 'Workflow Automation', 'In Operation']
-      },
-      'real-estate': {
-        image: 'RealEstate.png',
-        badge: 'Business Process Automation',
-        status: 'Completed · Not Deployed',
-        statusClass: 'bg-slate-100 text-slate-700 border-slate-200',
-        dotClass: 'bg-indigo-500',
-        title: 'Real Estate Lead Intake & Follow-up',
-        desc: 'A software solution designed to streamline customer lead intake and follow-up processes for real estate offices. The project is fully developed but has not yet been deployed.',
-        features: ['Automated lead capture & follow-up logic', 'Developed and ready pending production deployment'],
-        tags: ['Lead Intake', 'Follow-up Automation', 'Business Process', 'Software Solution']
+    
+    // Jaber Digital V1.4 project data
+
+    const JD14_PROJECTS = [
+  {
+    "id": "rawasi",
+    "category": "web",
+    "type": "website",
+    "featured": true,
+    "complexity": "corporate",
+    "icon": "building-2",
+    "image": "assets/projects/rawasi/cover.svg",
+    "realScreenshot": false,
+    "statusType": "concept",
+    "demoUrl": "",
+    "githubUrl": "",
+    "videoUrl": "",
+    "en": {
+      "title": "Rawasi Construction",
+      "category": "Corporate Website",
+      "status": "Concept · Unpublished",
+      "description": "A bilingual corporate website concept for the Saudi construction sector, featuring services, project galleries and quote requests.",
+      "overview": "A responsive website concept for a fictional construction company in Riyadh. The website presents construction, finishing and maintenance services through five navigable views.",
+      "challenge": "Presenting construction services and project examples clearly while making it easy for potential customers to request quotations.",
+      "solution": "A bilingual layout with reusable content components, categorized project galleries, service selection and a WhatsApp quotation message generator.",
+      "workflow": [
+        "Explore services",
+        "Request quotation",
+        "Review WhatsApp message"
+      ],
+      "features": [
+        "Arabic and English with RTL/LTR support",
+        "Five navigable website views",
+        "Six construction-related services",
+        "Six illustrative projects with filters",
+        "Responsive desktop and mobile layouts",
+        "Quote request validation",
+        "WhatsApp message generation",
+        "Language preference storage",
+        "Google Maps embed"
+      ],
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Hash Routing",
+        "LocalStorage",
+        "WhatsApp",
+        "Google Maps"
+      ],
+      "example": "A visitor chooses a construction service, completes the quotation form and reviews the generated WhatsApp message before sending.",
+      "limitations": "This is a concept project, not a commissioned client website. Contact details and business statistics are placeholders.",
+      "statusDetails": "An unpublished concept for a fictional construction company. Project examples, statistics and images are illustrative. No company WhatsApp number is configured.",
+      "message": "Hello Jaber, I am interested in a project similar to Rawasi Construction. Here are my requirements:\n\n"
+    },
+    "ar": {
+      "title": "رواسي الإعمار للمقاولات",
+      "category": "موقع شركات",
+      "status": "نموذج غير منشور",
+      "description": "نموذج موقع مؤسسي ثنائي اللغة لقطاع المقاولات السعودي، يعرض الخدمات والمشاريع ويدعم طلب عروض الأسعار.",
+      "overview": "نموذج موقع متجاوب لشركة مقاولات افتراضية في الرياض، يعرض خدمات البناء والتشطيبات والصيانة من خلال خمس واجهات رئيسية.",
+      "challenge": "عرض خدمات المقاولات ونماذج المشاريع بوضوح مع تسهيل تقديم طلبات عروض الأسعار.",
+      "solution": "واجهة ثنائية اللغة بمكونات قابلة لإعادة الاستخدام ومعرض مشاريع قابل للتصفية ونموذج يولد رسالة طلب عرض سعر عبر واتساب.",
+      "workflow": [
+        "استكشاف الخدمات",
+        "طلب عرض سعر",
+        "مراجعة رسالة واتساب"
+      ],
+      "features": [
+        "دعم العربية والإنجليزية واتجاهي الكتابة",
+        "خمس واجهات رئيسية",
+        "ست خدمات مرتبطة بالمقاولات",
+        "ستة مشاريع توضيحية قابلة للتصفية",
+        "تصميم متجاوب للهاتف والكمبيوتر",
+        "التحقق من بيانات طلب عرض السعر",
+        "توليد رسالة واتساب",
+        "حفظ اللغة المفضلة",
+        "تضمين خريطة الموقع"
+      ],
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Hash Routing",
+        "LocalStorage",
+        "WhatsApp",
+        "Google Maps"
+      ],
+      "example": "يختار الزائر خدمة المقاولات، ويملأ نموذج عرض السعر، ثم يراجع رسالة واتساب المولدة قبل إرسالها.",
+      "limitations": "المشروع نموذج عرض تجريبي وليس موقعاً منفذاً بتكليف من عميل حقيقي. بيانات التواصل والإحصائيات المستخدمة افتراضية.",
+      "statusDetails": "نموذج عرض غير منشور لشركة افتراضية. المشاريع والإحصائيات والصور توضيحية، ولم يتم إعداد رقم واتساب فعلي للشركة.",
+      "message": "مرحباً جابر، أرغب في مناقشة مشروع مشابه لمشروع رواسي الإعمار للمقاولات. إليك بعض التفاصيل:\n\n"
+    }
+  },
+  {
+    "id": "lead-management",
+    "category": "automation",
+    "type": "workflow",
+    "featured": true,
+    "complexity": "intermediate",
+    "icon": "chart-no-axes-combined",
+    "image": "assets/projects/lead-management/cover.svg",
+    "realScreenshot": false,
+    "statusType": "tested",
+    "demoUrl": "",
+    "githubUrl": "",
+    "videoUrl": "",
+    "en": {
+      "title": "Lead Management & Scoring",
+      "category": "n8n Automation",
+      "status": "Locally Tested",
+      "description": "A rule-based workflow that scores incoming leads, classifies their priority and suggests follow-up timing.",
+      "overview": "An n8n workflow that evaluates customer inquiries using budget, buying intent and urgency indicators to produce a score out of 100.",
+      "challenge": "Sales teams need a consistent way to identify which inquiries deserve faster attention.",
+      "solution": "JavaScript rules calculate a score, classify the lead as HOT, WARM or COLD, and calculate a suggested follow-up timestamp.",
+      "workflow": [
+        "Validate lead",
+        "Calculate score",
+        "Suggest follow-up"
+      ],
+      "features": [
+        "Input and email validation",
+        "Budget-based scoring",
+        "Purchase intent keyword detection",
+        "Urgency keyword detection",
+        "HOT, WARM and COLD classification",
+        "Suggested follow-up after 1, 24 or 72 hours",
+        "Email-based duplicate logic outside test mode"
+      ],
+      "tags": [
+        "n8n",
+        "JavaScript",
+        "Lead Scoring",
+        "Webhooks",
+        "JSON"
+      ],
+      "example": "Demo: a budget of 1,200 USD with an Arabic message expressing readiness to purchase today produces a score of 100/100, a HOT rating and a suggested follow-up within one hour.",
+      "limitations": "The current workflow calculates follow-up timing but does not send follow-up messages. Manual tests do not persist customer records.",
+      "statusDetails": "Imported and tested locally in n8n. Not deployed to a production environment.",
+      "message": "Hello Jaber, I am interested in a project similar to Lead Management & Scoring. Here are my requirements:\n\n",
+      "role": "I imported the generated workflow definition into my local n8n environment and tested its behavior using sample inputs."
+    },
+    "ar": {
+      "title": "نظام إدارة وتقييم العملاء المحتملين",
+      "category": "أتمتة باستخدام n8n",
+      "status": "مختبر محلياً",
+      "description": "سير عمل يقيّم العملاء المحتملين وفق قواعد محددة ويصنف أولوياتهم ويقترح أوقات المتابعة.",
+      "overview": "سير عمل باستخدام n8n يقيّم استفسارات العملاء اعتماداً على الميزانية ونية الشراء والاستعجال لإنتاج درجة من 100.",
+      "challenge": "تحتاج فرق المبيعات إلى طريقة منظمة لتحديد الاستفسارات التي تستحق أولوية أعلى.",
+      "solution": "قواعد JavaScript تحسب درجة العميل وتصنفه إلى HOT أو WARM أو COLD ثم تحسب الموعد المقترح للمتابعة.",
+      "workflow": [
+        "التحقق من البيانات",
+        "حساب الدرجة",
+        "اقتراح موعد المتابعة"
+      ],
+      "features": [
+        "التحقق من البيانات والبريد الإلكتروني",
+        "التقييم حسب الميزانية",
+        "اكتشاف مؤشرات نية الشراء",
+        "اكتشاف مؤشرات الاستعجال",
+        "تصنيف العملاء إلى ثلاث درجات",
+        "اقتراح المتابعة بعد ساعة أو 24 أو 72 ساعة",
+        "منطق اكتشاف التكرار بالبريد خارج وضع الاختبار"
+      ],
+      "tags": [
+        "n8n",
+        "JavaScript",
+        "Lead Scoring",
+        "Webhooks",
+        "JSON"
+      ],
+      "example": "مثال: ميزانية 1200 دولار ورسالة «أنا جاهز للشراء اليوم» تعطي درجة 100/100 وتصنيف HOT ومتابعة مقترحة خلال ساعة.",
+      "limitations": "يحسب سير العمل موعد المتابعة المقترح دون إرسال رسائل فعلية. الاختبارات اليدوية لا تحتفظ بسجلات العملاء بين مرات التشغيل.",
+      "statusDetails": "تم استيراد سير العمل واختباره محلياً داخل n8n، ولم يُنشر في بيئة تشغيل فعلية.",
+      "message": "مرحباً جابر، أرغب في مناقشة مشروع مشابه لمشروع نظام إدارة وتقييم العملاء المحتملين. إليك بعض التفاصيل:\n\n",
+      "role": "استوردت ملف سير العمل المولد إلى بيئة n8n المحلية واختبرت سلوكه باستخدام بيانات تجريبية."
+    }
+  },
+  {
+    "id": "document-assistant",
+    "category": "automation",
+    "type": "workflow",
+    "featured": true,
+    "complexity": "advanced",
+    "icon": "files",
+    "image": "assets/projects/document-assistant/cover.svg",
+    "realScreenshot": false,
+    "statusType": "tested",
+    "demoUrl": "",
+    "githubUrl": "",
+    "videoUrl": "",
+    "en": {
+      "title": "Company Document Assistant",
+      "category": "n8n Automation",
+      "status": "Locally Tested",
+      "description": "An Arabic keyword-based knowledge retrieval workflow that searches sample company policies and returns matching sources.",
+      "overview": "An n8n knowledge retrieval prototype that normalizes Arabic questions and searches five predefined company policy documents.",
+      "challenge": "Employees may spend unnecessary time locating information within internal company policy documents.",
+      "solution": "Normalize Arabic text, extract tokens, calculate keyword matches and return up to two matching source references.",
+      "workflow": [
+        "Normalize question",
+        "Score documents",
+        "Return sources"
+      ],
+      "features": [
+        "Arabic text normalization",
+        "Diacritic removal",
+        "Token-based keyword matching",
+        "Five sample policy documents",
+        "Document relevance scoring",
+        "Up to two source references",
+        "No-result handling"
+      ],
+      "tags": [
+        "n8n",
+        "JavaScript",
+        "Knowledge Retrieval",
+        "Arabic Text Processing",
+        "JSON"
+      ],
+      "example": "Demo question: How many annual leave days are available? The sample leave policy returns 21 days with the source identifier DOC-01.",
+      "limitations": "The current prototype searches predefined sample text using keywords. It does not use a language model, vector database or RAG.",
+      "statusDetails": "Imported and tested locally in n8n. Not deployed to a production environment.",
+      "message": "Hello Jaber, I am interested in a project similar to Company Document Assistant. Here are my requirements:\n\n",
+      "role": "I imported the generated workflow definition into my local n8n environment and tested its behavior using sample inputs."
+    },
+    "ar": {
+      "title": "مساعد مستندات الشركة",
+      "category": "أتمتة باستخدام n8n",
+      "status": "مختبر محلياً",
+      "description": "سير عمل لاسترجاع المعلومات من سياسات شركة تجريبية باستخدام الكلمات المفتاحية العربية وإرجاع المصادر المطابقة.",
+      "overview": "نموذج لاسترجاع المعرفة باستخدام n8n يعالج الأسئلة العربية ويبحث ضمن خمسة مستندات تجريبية لسياسات الشركة.",
+      "challenge": "قد يستغرق الموظفون وقتاً في البحث عن المعلومات الموجودة ضمن سياسات الشركة.",
+      "solution": "توحيد النصوص العربية وتقسيمها إلى كلمات وحساب التطابقات وإرجاع أفضل مصدرين عند توفرهما.",
+      "workflow": [
+        "معالجة السؤال",
+        "تقييم المستندات",
+        "إرجاع المصادر"
+      ],
+      "features": [
+        "توحيد بعض أشكال الحروف العربية",
+        "إزالة التشكيل",
+        "البحث باستخدام الكلمات المفتاحية",
+        "خمسة مستندات تجريبية",
+        "حساب درجة التطابق",
+        "إرجاع مصدرين كحد أقصى",
+        "معالجة عدم العثور على نتائج"
+      ],
+      "tags": [
+        "n8n",
+        "JavaScript",
+        "Knowledge Retrieval",
+        "Arabic Text Processing",
+        "JSON"
+      ],
+      "example": "السؤال التجريبي: كم عدد أيام الإجازة السنوية؟ الإجابة من السياسة التجريبية: 21 يوماً مع الإشارة إلى المصدر DOC-01.",
+      "limitations": "يبحث النموذج الحالي ضمن نصوص تجريبية محددة مسبقاً باستخدام الكلمات المفتاحية، ولا يستخدم نموذجاً لغوياً أو قاعدة متجهات أو RAG.",
+      "statusDetails": "تم استيراد سير العمل واختباره محلياً داخل n8n، ولم يُنشر في بيئة تشغيل فعلية.",
+      "message": "مرحباً جابر، أرغب في مناقشة مشروع مشابه لمشروع مساعد مستندات الشركة. إليك بعض التفاصيل:\n\n",
+      "role": "استوردت ملف سير العمل المولد إلى بيئة n8n المحلية واختبرت سلوكه باستخدام بيانات تجريبية."
+    }
+  },
+  {
+    "id": "customer-support",
+    "category": "automation",
+    "type": "workflow",
+    "featured": false,
+    "complexity": "beginner",
+    "icon": "headset",
+    "image": "assets/projects/customer-support/cover.svg",
+    "realScreenshot": false,
+    "statusType": "tested",
+    "demoUrl": "",
+    "githubUrl": "",
+    "videoUrl": "",
+    "en": {
+      "title": "Customer Support Assistant",
+      "category": "n8n Automation",
+      "status": "Locally Tested",
+      "description": "A support workflow that classifies common customer inquiries and flags requests requiring human review.",
+      "overview": "A rule-based support prototype that processes customer messages and selects responses from predefined product and policy data.",
+      "challenge": "Customer support teams frequently receive repetitive questions about prices, delivery and return policies.",
+      "solution": "Match keywords and message patterns, identify the inquiry type, and return a structured JSON response.",
+      "workflow": [
+        "Receive message",
+        "Detect intent",
+        "Return response"
+      ],
+      "features": [
+        "Product keyword matching",
+        "Sample price responses",
+        "Delivery and return policy responses",
+        "Complaint recognition",
+        "Human review flag",
+        "Unknown inquiry handling"
+      ],
+      "tags": [
+        "n8n",
+        "JavaScript",
+        "Rule-Based Support",
+        "Webhooks",
+        "JSON"
+      ],
+      "example": "Demo: an Arabic question about laptop pricing returns a sample Lenovo laptop price of 450 USD and identifies the message as a product inquiry.",
+      "limitations": "Responses use predefined rules and sample data. The workflow flags human review without transferring conversations to an actual agent.",
+      "statusDetails": "Imported and tested locally in n8n. Not deployed to a production environment.",
+      "message": "Hello Jaber, I am interested in a project similar to Customer Support Assistant. Here are my requirements:\n\n",
+      "role": "I imported the generated workflow definition into my local n8n environment and tested its behavior using sample inputs."
+    },
+    "ar": {
+      "title": "مساعد خدمة العملاء",
+      "category": "أتمتة باستخدام n8n",
+      "status": "مختبر محلياً",
+      "description": "سير عمل يصنف استفسارات العملاء الشائعة ويحدد الحالات التي تتطلب مراجعة بشرية.",
+      "overview": "نموذج لخدمة العملاء يعتمد على قواعد محددة لمعالجة الرسائل واختيار الردود من بيانات منتجات وسياسات تجريبية.",
+      "challenge": "تتلقى فرق الدعم استفسارات متكررة حول الأسعار والتوصيل وسياسات الاسترجاع.",
+      "solution": "مطابقة الكلمات والأنماط النصية وتحديد نوع الاستفسار وإرجاع استجابة منظمة بصيغة JSON.",
+      "workflow": [
+        "استقبال الرسالة",
+        "تحديد نوع الاستفسار",
+        "إرجاع الرد"
+      ],
+      "features": [
+        "مطابقة الكلمات المفتاحية للمنتجات",
+        "إجابات عن الأسعار التجريبية",
+        "إجابات عن التوصيل والاسترجاع",
+        "التعرف على الشكاوى",
+        "تحديد الحاجة للمراجعة البشرية",
+        "معالجة الاستفسارات غير المعروفة"
+      ],
+      "tags": [
+        "n8n",
+        "JavaScript",
+        "Rule-Based Support",
+        "Webhooks",
+        "JSON"
+      ],
+      "example": "مثال: سؤال «كم سعر اللابتوب؟» يعيد السعر التجريبي للابتوب Lenovo وهو 450 دولاراً، ويصنف الرسالة كاستفسار عن منتج.",
+      "limitations": "تعتمد الإجابات على قواعد وبيانات تجريبية، ويحدد النظام الحاجة للمراجعة البشرية دون تحويل المحادثة فعلياً إلى موظف.",
+      "statusDetails": "تم استيراد سير العمل واختباره محلياً داخل n8n، ولم يُنشر في بيئة تشغيل فعلية.",
+      "message": "مرحباً جابر، أرغب في مناقشة مشروع مشابه لمشروع مساعد خدمة العملاء. إليك بعض التفاصيل:\n\n",
+      "role": "استوردت ملف سير العمل المولد إلى بيئة n8n المحلية واختبرت سلوكه باستخدام بيانات تجريبية."
+    }
+  },
+  {
+    "id": "appointment-booking",
+    "category": "automation",
+    "type": "workflow",
+    "featured": false,
+    "complexity": "intermediate",
+    "icon": "calendar-days",
+    "image": "assets/projects/appointment-booking/cover.svg",
+    "realScreenshot": false,
+    "statusType": "tested",
+    "demoUrl": "",
+    "githubUrl": "",
+    "videoUrl": "",
+    "en": {
+      "title": "Appointment Booking System",
+      "category": "n8n Automation",
+      "status": "Locally Tested",
+      "description": "A scheduling prototype that validates appointment requests and checks booking rules and time availability.",
+      "overview": "An n8n workflow that processes appointment requests using predefined business hours and date validation rules.",
+      "challenge": "Manual booking processes can introduce invalid dates, unavailable appointment times and conflicting requests.",
+      "solution": "Validate each request, check operating hours, reject past appointments and support alternative slot suggestions.",
+      "workflow": [
+        "Validate request",
+        "Check availability",
+        "Return booking result"
+      ],
+      "features": [
+        "Required field validation",
+        "Calendar date validation",
+        "Past appointment rejection",
+        "Hourly slots from 09:00 to 16:00",
+        "Friday closure rule",
+        "Alternative slot logic",
+        "Booking identifier generation"
+      ],
+      "tags": [
+        "n8n",
+        "JavaScript",
+        "Scheduling",
+        "Webhooks",
+        "JSON"
+      ],
+      "example": "A valid future appointment at 10:00 on an operating day produces a simulated booking result during manual testing.",
+      "limitations": "Manual execution uses temporary data. Persistent booking conflict handling and concurrent reservation behavior have not been established through these local tests.",
+      "statusDetails": "Imported and tested locally in n8n. Not deployed to a production environment.",
+      "message": "Hello Jaber, I am interested in a project similar to Appointment Booking System. Here are my requirements:\n\n",
+      "role": "I imported the generated workflow definition into my local n8n environment and tested its behavior using sample inputs."
+    },
+    "ar": {
+      "title": "نظام حجز المواعيد",
+      "category": "أتمتة باستخدام n8n",
+      "status": "مختبر محلياً",
+      "description": "نموذج حجز مواعيد يتحقق من صحة الطلبات وقواعد الحجز والأوقات المتاحة.",
+      "overview": "سير عمل لمعالجة طلبات حجز المواعيد باستخدام ساعات عمل محددة وقواعد للتحقق من التاريخ.",
+      "challenge": "قد تؤدي عمليات الحجز اليدوية إلى إدخال تواريخ غير صالحة أو أوقات غير متاحة أو طلبات متعارضة.",
+      "solution": "التحقق من كل طلب وفحص ساعات العمل ورفض المواعيد الماضية ودعم اقتراح أوقات بديلة.",
+      "workflow": [
+        "التحقق من الطلب",
+        "فحص التوفر",
+        "إرجاع نتيجة الحجز"
+      ],
+      "features": [
+        "التحقق من الحقول المطلوبة",
+        "التحقق من صحة التاريخ",
+        "رفض المواعيد الماضية",
+        "مواعيد كل ساعة من 09:00 إلى 16:00",
+        "اعتبار الجمعة عطلة",
+        "منطق اقتراح مواعيد بديلة",
+        "توليد معرف للحجز"
+      ],
+      "tags": [
+        "n8n",
+        "JavaScript",
+        "Scheduling",
+        "Webhooks",
+        "JSON"
+      ],
+      "example": "طلب موعد مستقبلي صالح الساعة 10 صباحاً في يوم عمل ينتج محاكاة حجز أثناء الاختبار اليدوي.",
+      "limitations": "يستخدم التشغيل اليدوي بيانات مؤقتة، ولم تثبت هذه الاختبارات المحلية التعامل الدائم مع التعارض أو الحجوزات المتزامنة.",
+      "statusDetails": "تم استيراد سير العمل واختباره محلياً داخل n8n، ولم يُنشر في بيئة تشغيل فعلية.",
+      "message": "مرحباً جابر، أرغب في مناقشة مشروع مشابه لمشروع نظام حجز المواعيد. إليك بعض التفاصيل:\n\n",
+      "role": "استوردت ملف سير العمل المولد إلى بيئة n8n المحلية واختبرت سلوكه باستخدام بيانات تجريبية."
+    }
+  },
+  {
+    "id": "property-assistant",
+    "category": "automation",
+    "type": "workflow",
+    "featured": false,
+    "complexity": "intermediate",
+    "icon": "house",
+    "image": "assets/projects/property-assistant/cover.svg",
+    "realScreenshot": false,
+    "statusType": "tested",
+    "demoUrl": "",
+    "githubUrl": "",
+    "videoUrl": "",
+    "en": {
+      "title": "Real Estate Property Assistant",
+      "category": "n8n Automation",
+      "status": "Locally Tested",
+      "description": "A property matching workflow that filters sample listings by location, budget and minimum room requirements.",
+      "overview": "A property search prototype that compares customer preferences against six predefined property listings and returns matching results.",
+      "challenge": "Finding relevant properties manually requires comparing multiple conditions across listings.",
+      "solution": "Filter inventory using location, maximum budget and minimum room count, then sort matching properties by price.",
+      "workflow": [
+        "Customer preferences",
+        "Filter properties",
+        "Sort results"
+      ],
+      "features": [
+        "Budget validation",
+        "Minimum room validation",
+        "Location-based filtering",
+        "Price-based sorting",
+        "Six sample property records",
+        "No-match response",
+        "Structured JSON output"
+      ],
+      "tags": [
+        "n8n",
+        "JavaScript",
+        "Property Matching",
+        "Data Filtering",
+        "JSON"
+      ],
+      "example": "Demo: a search in Al-Mazzeh with an 80,000 USD budget and at least two rooms returns two sample listings priced at 65,000 and 78,000 USD.",
+      "limitations": "The inventory is illustrative and stored inside the workflow. It is not connected to a live property database.",
+      "statusDetails": "Imported and tested locally in n8n. Not deployed to a production environment.",
+      "message": "Hello Jaber, I am interested in a project similar to Real Estate Property Assistant. Here are my requirements:\n\n",
+      "role": "I imported the generated workflow definition into my local n8n environment and tested its behavior using sample inputs."
+    },
+    "ar": {
+      "title": "مساعد البحث عن العقارات",
+      "category": "أتمتة باستخدام n8n",
+      "status": "مختبر محلياً",
+      "description": "سير عمل يبحث ضمن عقارات تجريبية باستخدام الموقع والميزانية والحد الأدنى لعدد الغرف.",
+      "overview": "نموذج بحث عقاري يقارن متطلبات العميل بستة عقارات تجريبية محددة مسبقاً ويعيد النتائج المطابقة.",
+      "challenge": "يتطلب العثور على عقارات مناسبة يدوياً مقارنة عدة شروط بين العروض المختلفة.",
+      "solution": "تصفية العقارات حسب الموقع والميزانية والحد الأدنى لعدد الغرف، ثم ترتيب النتائج تصاعدياً وفق السعر.",
+      "workflow": [
+        "متطلبات العميل",
+        "تصفية العقارات",
+        "ترتيب النتائج"
+      ],
+      "features": [
+        "التحقق من الميزانية",
+        "التحقق من عدد الغرف",
+        "التصفية حسب الموقع",
+        "الترتيب حسب السعر",
+        "ستة سجلات عقارية تجريبية",
+        "معالجة عدم توفر نتائج",
+        "إرجاع بيانات منظمة بصيغة JSON"
+      ],
+      "tags": [
+        "n8n",
+        "JavaScript",
+        "Property Matching",
+        "Data Filtering",
+        "JSON"
+      ],
+      "example": "مثال: البحث في المزة بميزانية 80 ألف دولار وغرفتين على الأقل يعيد عقارين تجريبيين بسعر 65 ألفاً و78 ألف دولار.",
+      "limitations": "بيانات العقارات توضيحية ومخزنة داخل سير العمل، وليست مرتبطة بقاعدة عقارات حية.",
+      "statusDetails": "تم استيراد سير العمل واختباره محلياً داخل n8n، ولم يُنشر في بيئة تشغيل فعلية.",
+      "message": "مرحباً جابر، أرغب في مناقشة مشروع مشابه لمشروع مساعد البحث عن العقارات. إليك بعض التفاصيل:\n\n",
+      "role": "استوردت ملف سير العمل المولد إلى بيئة n8n المحلية واختبرت سلوكه باستخدام بيانات تجريبية."
+    }
+  },
+  {
+    "id": "jaberstore",
+    "category": "bots",
+    "icon": "bot",
+    "image": "JaberStore.png",
+    "statusType": "live",
+    "demoUrl": "https://t.me/JaberStore_bot",
+    "githubUrl": "",
+    "videoUrl": "",
+    "en": {
+      "title": "JaberStore",
+      "category": "Telegram Digital Store",
+      "status": "Live",
+      "description": "A Telegram-based digital top-up platform for games and chat applications, featuring an internal USD wallet, multiple funding methods, and structured order management.",
+      "overview": "JaberStore is a live Telegram-based digital top-up platform that allows users to purchase top-up services for supported games and chat applications through an internal USD wallet. The platform combines wallet funding, manual payment verification, order tracking, and administrative operations within Telegram.",
+      "challenge": "Managing digital top-up requests across multiple services and payment methods requires a consistent way to track customer balances, verify payments, and manage order progress.",
+      "solution": "A centralized Telegram-based platform with an internal wallet, structured funding requests, administrative verification, and a multi-stage order lifecycle.",
+      "workflow": [
+        "Fund wallet",
+        "Select service",
+        "Submit order"
+      ],
+      "features": [
+        "Internal USD-denominated wallet",
+        "Game and chat application top-ups",
+        "Multiple wallet funding methods",
+        "Manual payment proof verification",
+        "Multi-stage order management",
+        "Order completion and refund handling",
+        "Exchange rate management",
+        "Telegram-based administrative tools",
+        "Database backup management"
+      ],
+      "tags": [
+        "Python 3.10+",
+        "PostgreSQL",
+        "Telegram",
+        "asyncpg"
+      ],
+      "statusDetails": "JaberStore is currently operational. Wallet funding requests are processed through manual administrative verification.",
+      "message": "Hello Jaber, I am interested in discussing a Telegram-based digital store or a similar order management workflow. Here are my requirements:\n\n",
+      "role": "Product Planning & Operations",
+      "roleDescription": "I planned the product requirements and operational workflows for JaberStore, including its services, wallet funding process, order lifecycle, and administrative requirements.",
+      "roleNote": "My contribution focused on product planning and non-coding operations. I did not write the software implementation.",
+      "contributions": [
+        "Product planning",
+        "Service requirements",
+        "Wallet and order workflow planning",
+        "Administrative process planning"
+      ],
+      "fundingWorkflow": [
+        "Select funding method",
+        "Submit payment proof",
+        "Administrative review",
+        "Credit if approved"
+      ],
+      "adminFeatures": [
+        "Exchange rate management",
+        "Balance monitoring",
+        "Funding request review",
+        "Pending order management",
+        "Backup management",
+        "Service monitoring"
+      ]
+    },
+    "ar": {
+      "title": "JaberStore",
+      "category": "متجر رقمي عبر تيليغرام",
+      "status": "قيد التشغيل",
+      "description": "منصة شحن رقمي عبر تيليغرام للألعاب وتطبيقات الدردشة، تتضمن محفظة داخلية بالدولار ووسائل متعددة لتعبئة الرصيد ونظاماً منظماً لإدارة الطلبات.",
+      "overview": "منصة شحن رقمي تعمل عبر تيليغرام، تتيح للمستخدمين طلب خدمات الشحن للألعاب وتطبيقات الدردشة المدعومة باستخدام محفظة داخلية مقومة بالدولار. تجمع المنصة بين تعبئة الرصيد والتحقق اليدوي من إثباتات الدفع وتتبع الطلبات والعمليات الإدارية ضمن بيئة تيليغرام.",
+      "challenge": "تتطلب إدارة طلبات الشحن الرقمي عبر خدمات ووسائل دفع متعددة آلية منظمة لتتبع أرصدة العملاء والتحقق من إثباتات الدفع ومتابعة حالات الطلبات.",
+      "solution": "منصة مركزية عبر تيليغرام تتضمن محفظة داخلية وطلبات منظمة لتعبئة الرصيد ومراجعة إدارية ودورة حياة متعددة المراحل للطلبات.",
+      "workflow": [
+        "تعبئة المحفظة",
+        "اختيار الخدمة",
+        "إرسال الطلب"
+      ],
+      "features": [
+        "محفظة داخلية مقومة بالدولار",
+        "شحن الألعاب وتطبيقات الدردشة",
+        "وسائل متعددة لتعبئة المحفظة",
+        "التحقق اليدوي من إثباتات الدفع",
+        "نظام متعدد المراحل لإدارة الطلبات",
+        "إتمام الطلبات وإدارة الاسترداد",
+        "إدارة أسعار الصرف",
+        "أدوات إدارية عبر تيليغرام",
+        "إدارة النسخ الاحتياطية لقاعدة البيانات"
+      ],
+      "tags": [
+        "Python 3.10+",
+        "PostgreSQL",
+        "Telegram",
+        "asyncpg"
+      ],
+      "statusDetails": "البوت قيد التشغيل حالياً، وتتم معالجة طلبات تعبئة المحفظة من خلال مراجعة إدارية يدوية.",
+      "message": "مرحباً جابر، أرغب في مناقشة فكرة متجر رقمي عبر تيليغرام أو نظام مشابه لإدارة الطلبات. إليك متطلباتي:\n\n",
+      "role": "تخطيط المنتج وإدارة العمليات",
+      "roleDescription": "توليت تخطيط متطلبات المنتج والعمليات التشغيلية لمنصة JaberStore، بما يشمل تحديد الخدمات وآلية تعبئة المحفظة ودورة حياة الطلبات ومتطلبات الإدارة.",
+      "roleNote": "ركزت مساهمتي على تخطيط المنتج والجوانب التشغيلية، ولم أتولَّ كتابة الكود البرمجي.",
+      "contributions": [
+        "تخطيط المنتج",
+        "تحديد متطلبات الخدمات",
+        "تخطيط عمليات المحفظة والطلبات",
+        "تخطيط العمليات الإدارية"
+      ],
+      "fundingWorkflow": [
+        "اختيار وسيلة الشحن",
+        "إرسال إثبات الدفع",
+        "المراجعة الإدارية",
+        "إضافة الرصيد عند الموافقة"
+      ],
+      "adminFeatures": [
+        "إدارة أسعار الصرف",
+        "متابعة الأرصدة",
+        "مراجعة طلبات تعبئة الرصيد",
+        "إدارة الطلبات المعلقة",
+        "إدارة النسخ الاحتياطية",
+        "متابعة حالة الخدمات"
+      ]
+    },
+    "supportedGames": [
+      "PUBG Mobile",
+      "Free Fire",
+      "eFootball"
+    ],
+    "supportedApps": [
+      "Yaahlan Chat",
+      "Sugo Chat"
+    ],
+    "fundingMethods": [
+      "Sham Cash · SYP",
+      "Sham Cash · USD",
+      "USDT · TRC20",
+      "USDT · BEP20",
+      "Binance Pay"
+    ],
+    "orderStates": [
+      "draft",
+      "processing",
+      "submitted",
+      "completed",
+      "refunded"
+    ]
+  },
+  {
+    "id": "jaber-digital",
+    "category": "web",
+    "icon": "globe",
+    "image": "JaberDigital.png",
+    "statusType": "development",
+    "demoUrl": "https://jaber-hussein.netlify.app/",
+    "githubUrl": "",
+    "videoUrl": "",
+    "en": {
+      "title": "Jaber Digital",
+      "category": "Web Development",
+      "status": "In Development",
+      "description": "A bilingual personal portfolio and digital studio showcasing software projects, web development, and automation services.",
+      "overview": "Jaber Digital is my personal online presence, bringing together my technical skills, projects, and professional services in one responsive platform.",
+      "challenge": "Presenting different technical skills and services clearly while supporting both Arabic and English audiences.",
+      "solution": "A responsive bilingual portfolio with interactive project case studies, service details, theme switching, and an integrated contact form.",
+      "workflow": [
+        "Explore services",
+        "Review projects",
+        "Get in touch"
+      ],
+      "features": [
+        "Arabic and English language support",
+        "Responsive layouts for different devices",
+        "Light and dark themes",
+        "Interactive service and project windows",
+        "Netlify Forms contact integration",
+        "Direct WhatsApp communication"
+      ],
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Tailwind CSS",
+        "Netlify Forms"
+      ],
+      "statusDetails": "The portfolio is under active development with continuous design and functionality improvements.",
+      "message": "Hello Jaber, I am interested in creating a website similar to Jaber Digital. Here are some details about my project:\n\n"
+    },
+    "ar": {
+      "title": "Jaber Digital",
+      "category": "تطوير الويب",
+      "status": "قيد التطوير",
+      "description": "معرض أعمال واستوديو رقمي ثنائي اللغة يعرض المشاريع البرمجية وخدمات تطوير الويب والأتمتة.",
+      "overview": "يمثل Jaber Digital حضوري الرقمي الشخصي، ويجمع مهاراتي التقنية ومشاريعي وخدماتي المهنية في منصة متجاوبة واحدة.",
+      "challenge": "عرض المهارات والخدمات التقنية المختلفة بوضوح مع دعم المستخدمين باللغتين العربية والإنجليزية.",
+      "solution": "معرض أعمال متجاوب ثنائي اللغة يتضمن دراسات حالة تفاعلية وتفاصيل الخدمات والوضع الليلي ونموذج التواصل.",
+      "workflow": [
+        "استكشاف الخدمات",
+        "مراجعة المشاريع",
+        "التواصل"
+      ],
+      "features": [
+        "دعم اللغتين العربية والإنجليزية",
+        "تصميم متجاوب مع مختلف الأجهزة",
+        "الوضع الفاتح والليلي",
+        "نوافذ تفاعلية للخدمات والمشاريع",
+        "نموذج تواصل باستخدام Netlify Forms",
+        "التواصل المباشر عبر واتساب"
+      ],
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Tailwind CSS",
+        "Netlify Forms"
+      ],
+      "statusDetails": "الموقع قيد التطوير المستمر مع تحسين التصميم والوظائف تدريجياً.",
+      "message": "مرحباً جابر، أرغب في إنشاء موقع مشابه لمشروع Jaber Digital. إليك بعض التفاصيل عن مشروعي:\n\n"
+    }
+  }
+];
+
+
+
+    let jd14CurrentProject = null;
+    let jd14ActiveFilter = 'all';
+    let jd14ImageVersion = 0;
+
+    function jd14Language() {
+
+      return document.documentElement.lang === 'ar'
+        ? 'ar'
+        : 'en';
+    }
+
+    function jd14Element(id) {
+      return document.getElementById(id);
+    }
+
+    function jd14SetText(id, value) {
+
+      const element = jd14Element(id);
+
+      if (element) {
+        element.textContent = value;
       }
-    };
+    }
 
-    function openProjectModal(key) {
-      
-      const original = PROJECTS_DATA[key];
+    function jd14Icon(name) {
 
-      if (!original) return;
+      const icon = document.createElement('i');
 
-      const arabic = document.documentElement.lang === 'ar';
+      icon.setAttribute('data-lucide', name);
+      icon.setAttribute('aria-hidden', 'true');
 
-      const p = arabic
-        ? { ...original, ...AR_PROJECTS[key] }
-        : original;
+      return icon;
+    }
+
+
+    // =====================================================
+    // FILTERS
+    // =====================================================
+
     
-      if (!p) return;
 
-      const img = document.getElementById('projectImage');
-      img.src = p.image;
-      
-      img.alt = arabic
-        ? 'صورة مشروع ' + p.title
-        : p.title + ' screenshot';
+    let jd142Expanded = false;
 
-      const previewBtn =
-        document.getElementById('projectPreviewBtn');
+    function jd14FilterProjects(category) {
 
-      previewBtn.disabled = true;
+      jd14ActiveFilter = category;
 
-      img.onload = () => {
-        previewBtn.disabled = false;
-      };
+      const grid = jd14Element('jd14ProjectGrid');
 
-      img.onerror = () => {
-        previewBtn.disabled = true;
-        img.onerror = null;
-        img.onload = null;
-        img.src = 'data:image/svg+xml,' + encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500">'
-          + '<rect width="100%" height="100%" fill="#061838"/>'
-          + '<text x="50%" y="50%" fill="white" text-anchor="middle"'
-          + ' font-family="sans-serif" font-size="28">'
-          + (arabic ? 'الصورة غير متاحة' : 'Preview unavailable')
-          + '</text></svg>'
+      const expandWrap =
+        jd14Element('jd142ExpandWrap');
+
+      const expandButton =
+        jd14Element('jd142Expand');
+
+      const expandLabel =
+        jd14Element('jd142ExpandLabel');
+
+      const dictionary =
+        TRANSLATIONS[jd14Language()];
+
+      let visibleCount = 0;
+
+      const cards = [
+        ...document.querySelectorAll(
+          '#projects .jd14-project'
+        )
+      ];
+
+      cards.forEach(card => {
+
+        const matchesCategory =
+          category === 'all'
+          || card.dataset.projectCategory === category;
+
+        const isFeatured =
+          card.dataset.featured === 'true';
+
+        const visible = matchesCategory && (
+          category !== 'all'
+          || jd142Expanded
+          || isFeatured
         );
+
+        card.hidden = !visible;
+
+        if (visible) visibleCount++;
+      });
+
+      document.querySelectorAll(
+        '[data-project-filter]'
+      ).forEach(button => {
+
+        const selected =
+          button.dataset.projectFilter === category;
+
+        button.setAttribute(
+          'aria-pressed',
+          String(selected)
+        );
+      });
+
+      document.querySelectorAll(
+        '[data-count-category]'
+      ).forEach(counter => {
+
+        const current =
+          counter.dataset.countCategory;
+
+        const count = cards.filter(card =>
+          current === 'all'
+          || card.dataset.projectCategory === current
+        ).length;
+
+        counter.textContent = count;
+      });
+
+      grid.classList.toggle(
+        'jd14-single',
+        visibleCount === 1
+      );
+
+      grid.classList.toggle(
+        'jd142-two',
+        visibleCount === 2
+      );
+
+      expandWrap.hidden =
+        category !== 'all'
+        || !cards.some(card =>
+          card.dataset.featured !== 'true'
+        );
+
+      expandButton.setAttribute(
+        'aria-expanded',
+        String(jd142Expanded)
+      );
+
+      expandLabel.textContent = jd142Expanded
+        ? dictionary['jd142.collapse']
+        : dictionary['jd142.expand']
+          + ' (' + cards.length + ')';
+
+      jd14SetText(
+        'jd14FilterStatus',
+        jd14Language() === 'ar'
+          ? 'عدد المشاريع المعروضة: ' + visibleCount
+          : 'Projects displayed: ' + visibleCount
+      );
+    }
+
+    document.querySelectorAll(
+      '[data-project-filter]'
+    ).forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        jd142Expanded = false;
+
+        jd14FilterProjects(
+          button.dataset.projectFilter
+        );
+      });
+    });
+
+    jd14Element('jd142Expand')
+      .addEventListener('click', () => {
+
+        jd142Expanded = !jd142Expanded;
+
+        jd14FilterProjects('all');
+
+        if (!jd142Expanded) {
+
+          const reduced = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
+
+          jd14Element('projects').scrollIntoView({
+            behavior: reduced ? 'auto' : 'smooth',
+            block: 'start'
+          });
+
+          document.querySelector(
+            '[data-project-filter="all"]'
+          )?.focus({
+            preventScroll: true
+          });
+        }
+      });
+
+
+    function jd14RenderWorkflow(steps) {
+
+      const container =
+        jd14Element('jd14Workflow');
+
+      container.replaceChildren();
+
+      steps.forEach((text, index) => {
+
+        const step = document.createElement('div');
+
+        step.className = 'jd14-workflow-step';
+
+        const number = document.createElement('span');
+
+        number.className = 'jd14-step-number';
+
+        number.textContent =
+          String(index + 1).padStart(2, '0');
+
+        const label = document.createElement('span');
+
+        label.className = 'jd14-step-text';
+        label.textContent = text;
+
+        step.append(number, label);
+
+        container.appendChild(step);
+
+        if (index < steps.length - 1) {
+
+          const arrow = document.createElement('span');
+
+          arrow.className = 'jd14-workflow-arrow';
+
+          arrow.setAttribute('aria-hidden', 'true');
+
+          arrow.appendChild(
+            jd14Icon('arrow-right')
+          );
+
+          container.appendChild(arrow);
+        }
+      });
+    }
+
+
+    // =====================================================
+    // OPTIONAL EXTERNAL LINKS
+    // =====================================================
+
+    function jd14ExternalLinks(project) {
+
+      const container =
+        jd14Element('jd14ExternalLinks');
+
+      container.replaceChildren();
+
+      const dictionary =
+        TRANSLATIONS[jd14Language()];
+
+      const links = [
+        {
+          url: project.demoUrl,
+
+          label: project.id === 'jaberstore'
+            ? dictionary['store.openBot']
+            : dictionary['case.live'],
+
+          icon: project.id === 'jaberstore'
+            ? 'send'
+            : 'external-link'
+        },
+        {
+          url: project.githubUrl,
+          label: dictionary['case.github'],
+          icon: 'code-2'
+        },
+        {
+          url: project.videoUrl,
+          label: dictionary['case.video'],
+          icon: 'play'
+        }
+      ];
+
+      links.forEach(item => {
+
+        if (!item.url) return;
+
+        let url;
+
+        try {
+          url = new URL(item.url);
+        } catch {
+          return;
+        }
+
+        if (url.protocol !== 'https:') return;
+
+        const link = document.createElement('a');
+
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        link.className =
+          'jd14-btn jd14-btn-secondary';
+
+        if (
+          project.id === 'jaberstore'
+          && item.url === project.demoUrl
+        ) {
+          link.classList.add('jd141-bot-link');
+        }
+
+        const text = document.createElement('span');
+
+        text.textContent = item.label;
+
+        link.append(
+          jd14Icon(item.icon),
+          text
+        );
+
+        container.appendChild(link);
+      });
+    }
+
+
+    // =====================================================
+    // PROJECT IMAGE
+    // =====================================================
+
+    function jd14LoadProjectImage(project) {
+
+      const version = ++jd14ImageVersion;
+
+      const image = jd14Element('projectImage');
+
+      const fallback =
+        jd14Element('jd14ImageFallback');
+
+      const previewButton =
+        jd14Element('projectPreviewBtn');
+
+      const enlargeButton =
+        jd14Element('jd14Enlarge');
+
+      const content =
+        project[jd14Language()];
+
+      image.hidden = true;
+      fallback.hidden = true;
+
+      previewButton.disabled = true;
+      enlargeButton.disabled = true;
+
+      image.alt =
+        project.realScreenshot === false
+          ? (
+              jd14Language() === 'ar'
+                ? 'غلاف توضيحي لمشروع ' + content.title
+                : content.title + ' illustration'
+            )
+          : (
+              jd14Language() === 'ar'
+                ? 'صورة مشروع ' + content.title
+                : content.title + ' screenshot'
+            );
+
+      const loader = new Image();
+
+      loader.onload = () => {
+
+        if (version !== jd14ImageVersion) return;
+
+        image.src = project.image;
+
+        image.hidden = false;
+        fallback.hidden = true;
+
+        previewButton.disabled = false;
+        enlargeButton.disabled = false;
       };
 
-      if (img.complete && img.naturalWidth > 0) {
-        previewBtn.disabled = false;
+      loader.onerror = () => {
+
+        if (version !== jd14ImageVersion) return;
+
+        image.hidden = true;
+        fallback.hidden = false;
+
+        previewButton.disabled = true;
+        enlargeButton.disabled = true;
+      };
+
+      loader.src = project.image;
+    }
+
+
+    // =====================================================
+    // RENDER CASE STUDY
+    // =====================================================
+
+    
+
+    // =====================================================
+    // JABERSTORE V1.4.1
+    // =====================================================
+
+    function jd141RenderList(id, items) {
+
+      const container =
+        document.getElementById(id);
+
+      container.replaceChildren();
+
+      items.forEach(text => {
+
+        const li = document.createElement('li');
+
+        const label = document.createElement('span');
+
+        label.textContent = text;
+        label.dir = 'auto';
+
+        li.append(
+          jd14Icon('circle-check'),
+          label
+        );
+
+        container.appendChild(li);
+      });
+    }
+
+
+    function jd141RenderMethods(methods) {
+
+      const container =
+        document.getElementById('jd141Methods');
+
+      container.replaceChildren();
+
+      methods.forEach(method => {
+
+        const tag = document.createElement('span');
+
+        tag.className = 'jd141-method';
+
+        tag.textContent = method;
+
+        container.appendChild(tag);
+      });
+    }
+
+
+    function jd141RenderFundingFlow(steps) {
+
+      const container =
+        document.getElementById('jd141FundingFlow');
+
+      container.replaceChildren();
+
+      steps.forEach((text, index) => {
+
+        const item = document.createElement('div');
+
+        item.className = 'jd141-funding-step';
+
+        const number = document.createElement('span');
+
+        number.className = 'jd141-step-number';
+
+        number.textContent =
+          String(index + 1).padStart(2, '0');
+
+        const label = document.createElement('span');
+
+        label.className = 'jd141-step-label';
+
+        label.textContent = text;
+
+        item.append(number, label);
+
+        container.appendChild(item);
+      });
+    }
+
+
+    function jd141State(name, dictionary) {
+
+      const state = document.createElement('div');
+
+      state.className = 'jd141-state';
+
+      state.dataset.state = name;
+
+      state.textContent =
+        dictionary['store.' + name];
+
+      return state;
+    }
+
+
+    function jd141Arrow(iconName = 'arrow-down') {
+
+      const arrow = document.createElement('span');
+
+      arrow.className = 'jd141-flow-arrow';
+
+      arrow.setAttribute('aria-hidden', 'true');
+
+      arrow.appendChild(
+        jd14Icon(iconName)
+      );
+
+      return arrow;
+    }
+
+
+    function jd141RenderOrderFlow(states) {
+
+      const container =
+        document.getElementById('jd141OrderFlow');
+
+      const dictionary =
+        TRANSLATIONS[jd14Language()];
+
+      container.replaceChildren();
+
+      const initialStates = states.slice(0, 3);
+
+      initialStates.forEach((name, index) => {
+
+        container.appendChild(
+          jd141State(name, dictionary)
+        );
+
+        if (index < initialStates.length - 1) {
+
+          container.appendChild(
+            jd141Arrow()
+          );
+        }
+      });
+
+      const outcomes =
+        document.createElement('div');
+
+      outcomes.className = 'jd141-final-states';
+
+      const rtl =
+        document.documentElement.dir === 'rtl';
+
+      states.slice(3).forEach((name, index) => {
+
+        const branch =
+          document.createElement('div');
+
+        branch.className = 'jd141-final-branch';
+
+        const direction =
+          (index === 0) !== rtl
+            ? 'arrow-down-left'
+            : 'arrow-down-right';
+
+        branch.append(
+          jd141Arrow(direction),
+          jd141State(name, dictionary)
+        );
+
+        outcomes.appendChild(branch);
+      });
+
+      container.appendChild(outcomes);
+    }
+
+
+    function jd141RenderStore(project) {
+
+      const isStore =
+        project.id === 'jaberstore';
+
+      const rolePanel =
+        document.getElementById('jd141Role');
+
+      const detailsPanel =
+        document.getElementById('jd141Details');
+
+      rolePanel.hidden = !isStore;
+      detailsPanel.hidden = !isStore;
+
+      const technologyHeading =
+        document.querySelector(
+          '#projectModal [data-i18n="case.tools"]'
+        );
+
+      const dictionary =
+        TRANSLATIONS[jd14Language()];
+
+      if (technologyHeading) {
+
+        technologyHeading.textContent =
+          isStore
+            ? dictionary['store.tech']
+            : dictionary['case.tools'];
       }
-    
 
-      document.getElementById('projectBadge').textContent = p.badge;
-      document.getElementById('projectTitle').textContent = p.title;
-      document.getElementById('projectDesc').textContent = p.desc;
-      document.getElementById('projectFeatures').innerHTML = (p.features || [])
-        .map(f => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#16A34A]"></span>${escapeHtml(f)}</li>`)
-        .join('');
+      if (!isStore) return;
 
-      const statusPill = document.getElementById('projectStatusPill');
-      const statusDot = document.getElementById('projectStatusDot');
-      const statusText = document.getElementById('projectStatusText');
-      statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ' + p.statusClass;
-      statusDot.className = 'w-1.5 h-1.5 rounded-full ' + p.dotClass;
-      statusText.textContent = p.status;
+      const content =
+        project[jd14Language()];
 
-      document.getElementById('projectTools').innerHTML = p.tags
-        .map(t => `<span class="px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-semibold">${escapeHtml(t)}</span>`)
-        .join('');
+      jd14SetText(
+        'jd141RoleTitle',
+        content.role
+      );
 
-      
-      document.getElementById('projectPreviewBtn').onclick = () => {
-        const preview = document.getElementById('imagePreview');
-        const image = document.getElementById('previewImage');
+      jd14SetText(
+        'jd141RoleDescription',
+        content.roleDescription
+      );
 
-        image.src = p.image;
-        image.alt = p.title;
+      jd14SetText(
+        'jd141RoleNote',
+        content.roleNote
+      );
 
-        preview.showModal();
-      };
+      jd141RenderList(
+        'jd141Contributions',
+        content.contributions
+      );
 
-      document.getElementById('projectInquiryBtn').onclick = () => {
-        closeProjectModal();
-        
-        openContactModal(
-          (arabic ? 'استفسار حول ' : 'Inquiry about ') + p.title
+      jd141RenderList(
+        'jd141Games',
+        project.supportedGames
+      );
+
+      jd141RenderList(
+        'jd141Apps',
+        project.supportedApps
+      );
+
+      jd141RenderList(
+        'jd141AdminFeatures',
+        content.adminFeatures
+      );
+
+      jd141RenderMethods(
+        project.fundingMethods
+      );
+
+      jd141RenderFundingFlow(
+        content.fundingWorkflow
+      );
+
+      jd141RenderOrderFlow(
+        project.orderStates
+      );
+    }
+
+
+
+
+    function jd142RenderDetails(project) {
+
+      const content =
+        project[jd14Language()];
+
+      const details =
+        jd14Element('jd142Details');
+
+      const roleBox =
+        jd14Element('jd142RoleBox');
+
+      const illustrationNote =
+        jd14Element('jd142IllustrationNote');
+
+      const isNew =
+        Boolean(content.example);
+
+      details.hidden = !isNew;
+
+      roleBox.hidden =
+        !isNew || !content.role;
+
+      illustrationNote.hidden =
+        project.realScreenshot !== false;
+
+      jd14SetText(
+        'jd142RoleText',
+        isNew ? content.role || '' : ''
+      );
+
+      jd14SetText(
+        'jd142ExampleText',
+        content.example || ''
+      );
+
+      jd14SetText(
+        'jd142LimitationsText',
+        content.limitations || ''
+      );
+
+      const isIllustration =
+        project.realScreenshot === false;
+
+      const ar =
+        jd14Language() === 'ar';
+
+      const previewText =
+        document.querySelector(
+          '#projectPreviewBtn [data-i18n]'
         );
-    
-      };
-      document.getElementById('projectModal').classList.add('open');
-      document.body.style.overflow = 'hidden';
+
+      const label = isIllustration
+        ? (
+            ar
+              ? 'معاينة الغلاف'
+              : 'View Illustration'
+          )
+        : TRANSLATIONS[jd14Language()]['case.preview'];
+
+      if (previewText) {
+        previewText.textContent = label;
+      }
+
+      jd14Element('jd14Enlarge').setAttribute(
+        'aria-label',
+        label
+      );
+    }
+
+
+function jd14RenderProject(project) {
+
+      const language = jd14Language();
+
+      const content = project[language];
+
+      const panel =
+        jd14Element('jd14ModalPanel');
+
+      panel.dataset.projectCategory =
+        project.category;
+
+      const iconContainer =
+        jd14Element('jd14ModalIcon');
+
+      iconContainer.replaceChildren(
+        jd14Icon(project.icon)
+      );
+
+      jd14SetText(
+        'projectBadge',
+        content.category
+      );
+
+      jd14SetText(
+        'projectTitle',
+        content.title
+      );
+
+      jd14SetText(
+        'projectDesc',
+        content.overview
+      );
+
+      jd14SetText(
+        'jd14Challenge',
+        content.challenge
+      );
+
+      jd14SetText(
+        'jd14Solution',
+        content.solution
+      );
+
+      jd14SetText(
+        'jd14Status',
+        content.status
+      );
+
+      jd14SetText(
+        'jd14StatusDetails',
+        content.statusDetails
+      );
+
+      jd14Element('jd14Status').dataset.status =
+        project.statusType;
+
+      jd14Element('jd14Enlarge').setAttribute(
+        'aria-label',
+        TRANSLATIONS[language]['case.preview']
+      );
+
+      // Workflow
+
+      jd14RenderWorkflow(content.workflow);
+
+      // Features
+
+      const features =
+        jd14Element('projectFeatures');
+
+      features.replaceChildren();
+
+      content.features.forEach(feature => {
+
+        const item = document.createElement('li');
+
+        const label = document.createElement('span');
+
+        label.textContent = feature;
+
+        item.append(
+          jd14Icon('circle-check'),
+          label
+        );
+
+        features.appendChild(item);
+      });
+
+      // Technologies and focus
+
+      const tools =
+        jd14Element('projectTools');
+
+      tools.replaceChildren();
+
+      content.tags.forEach(tool => {
+
+        const tag = document.createElement('span');
+
+        tag.className = 'jd14-tag';
+        tag.dir = 'auto';
+
+        tag.textContent = tool;
+
+        tools.appendChild(tag);
+      });
+
+      jd141RenderStore(project);
+
+      jd142RenderDetails(project);
+
+      jd14ExternalLinks(project);
+
+      jd14LoadProjectImage(project);
+
       window.lucide?.createIcons();
     }
 
-    function closeProjectModal() {
-      document.getElementById('projectModal').classList.remove('open');
-      document.body.style.overflow = '';
+
+    // =====================================================
+    // PROJECT MODAL
+    // =====================================================
+
+    function openProjectModal(key) {
+
+      const project = JD14_PROJECTS.find(
+        item => item.id === key
+      );
+
+      if (!project) return;
+
+      jd14CurrentProject = project;
+
+      jd14RenderProject(project);
+
+      const modal =
+        jd14Element('projectModal');
+
+      const panel =
+        jd14Element('jd14ModalPanel');
+
+      panel.scrollTop = 0;
+
+      modal.classList.add('open');
+
+      document.body.style.overflow = 'hidden';
     }
 
-    
+
+    function closeProjectModal() {
+
+      const preview =
+        jd14Element('imagePreview');
+
+      if (preview?.open) {
+        preview.close();
+      }
+
+      jd14ImageVersion++;
+
+      jd14Element('projectModal')
+        .classList.remove('open');
+
+      document.body.style.overflow = '';
+
+      jd14CurrentProject = null;
+    }
+
+
+    // =====================================================
+    // FULL IMAGE PREVIEW
+    // =====================================================
+
+    function jd14PreviewImage() {
+
+      if (!jd14CurrentProject) return;
+
+      if (
+        jd14Element('projectPreviewBtn').disabled
+      ) return;
+
+      const project = jd14CurrentProject;
+
+      const preview =
+        jd14Element('imagePreview');
+
+      const image =
+        jd14Element('previewImage');
+
+      image.src = project.image;
+
+      image.alt =
+        project[jd14Language()].title;
+
+      if (!preview.open) {
+        preview.showModal();
+      }
+    }
+
+    jd14Element('projectPreviewBtn')
+      .addEventListener(
+        'click',
+        jd14PreviewImage
+      );
+
+    jd14Element('jd14Enlarge')
+      .addEventListener(
+        'click',
+        jd14PreviewImage
+      );
+
+
+    // =====================================================
+    // SIMILAR PROJECT INQUIRY
+    // =====================================================
+
+    jd14Element('projectInquiryBtn')
+      .addEventListener('click', () => {
+
+        if (!jd14CurrentProject) return;
+
+        const project = jd14CurrentProject;
+
+        const language = jd14Language();
+
+        const proposedMessage =
+          project[language].message;
+
+        const input =
+          jd14Element('contactMessageInput');
+
+        const existing = input.value.trim();
+
+        const projectTemplates =
+          JD14_PROJECTS.flatMap(item => [
+            item.en.message.trim(),
+            item.ar.message.trim()
+          ]);
+
+        const serviceTemplates =
+          Object.values(JD13_SERVICES)
+            .flatMap(item => [
+              item.en.message.trim(),
+              item.ar.message.trim()
+            ]);
+
+        const templates = [
+          ...projectTemplates,
+          ...serviceTemplates
+        ];
+
+        const canReplace =
+          !existing || templates.includes(existing);
+
+        closeProjectModal();
+
+        openContactModal();
+
+        if (canReplace) {
+          input.value = proposedMessage;
+        }
+
+        requestAnimationFrame(() => {
+
+          input.focus();
+
+          input.setSelectionRange(
+            input.value.length,
+            input.value.length
+          );
+        });
+      });
+
+
+    // =====================================================
+    // ARABIC / ENGLISH SUPPORT
+    // =====================================================
+
+    function jd14RefreshLanguage() {
+
+      const ar = jd14Language() === 'ar';
+
+      jd14Element('jd14Filters').setAttribute(
+        'aria-label',
+        ar ? 'تصفية المشاريع' : 'Filter projects'
+      );
+
+      jd14Element('jd14Enlarge').setAttribute(
+        'aria-label',
+        ar ? 'معاينة الصورة' : 'View screenshot'
+      );
+
+      jd14FilterProjects(jd14ActiveFilter);
+
+      if (jd14CurrentProject) {
+        jd14RenderProject(jd14CurrentProject);
+      }
+    }
+
+    const jd14LanguageObserver =
+      new MutationObserver(jd14RefreshLanguage);
+
+    jd14LanguageObserver.observe(
+      document.documentElement,
+      {
+        attributes: true,
+        attributeFilter: ['lang']
+      }
+    );
+
+    jd14RefreshLanguage();
+
+
     async function copyEmail(email) {
       const ar = document.documentElement.lang === 'ar';
 
@@ -5852,7 +11925,15 @@ function applyLanguage(lang) {
       const empty = !existing.trim();
 
       const untouchedTemplate =
-        generatedMessages.includes(existing.trim());
+        
+        generatedMessages.includes(existing.trim())
+        || JD14_PROJECTS.some(project =>
+          [
+            project.en.message.trim(),
+            project.ar.message.trim()
+          ].includes(existing.trim())
+        );
+
 
       closeServiceModal();
 
